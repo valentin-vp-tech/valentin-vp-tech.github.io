@@ -118,6 +118,8 @@
   .lead{color:var(--muted);font-size:17px;max-width:500px;margin-bottom:32px}
   .lead strong{color:var(--ink);font-weight:600}
   .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .hero .btns{gap:10px}
+  .hero .btns .btn{padding:13px 20px;font-size:14.5px}
   .btn{padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
   .btn.primary{background:var(--accent);color:var(--bg2);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
   .btn.primary:hover{transform:translateY(-2px) scale(1.02)}
@@ -381,7 +383,6 @@
       <li><a href="#entreprise">Entreprise <span class="live-dot">● recherche</span></a></li>
       <li><a href="#certifications">Mes certifications</a></li>
       <li><a href="#cv">Mon CV</a></li>
-      <li><a class="js-contact" href="#contact">Me contacter</a></li>
       <li class="has-sub">
         <a href="#projets">Mes projets <small>▾</small></a>
         <ul class="sub">
@@ -405,7 +406,7 @@
       <span class="badge">ESGI / SKOLAE</span>
       <h1>Valentin <span class="acc">VENDEVILLE-PERLOT</span></h1>
       <p class="role">Étudiant en IT · <b>Recherche d'alternance et de stage</b><span class="cursor"></span></p>
-      <p class="lead">Passionné par la structure générale de l'IT, plus particulièrement le <strong>réseau</strong>, la <strong>virtualisation</strong>, les serveurs <strong>Linux / Windows</strong>, <strong>Cisco</strong>, <strong>Nginx</strong> et <strong>Docker</strong>, ainsi que l'<strong>optimisation</strong> des systèmes.</p>
+      <p class="lead">Passionné par l'IT dans son ensemble : <strong>réseau</strong>, <strong>virtualisation</strong>, serveurs <strong>Linux / Windows</strong>, <strong>Nginx</strong>, <strong>Docker</strong> et <strong>optimisation</strong> des systèmes.</p>
       <div class="btns">
         <a class="btn primary" href="#projets">Mes réalisations <span>→</span></a>
         <a class="btn ghost" href="#cv">📄 Mon CV</a>
@@ -430,7 +431,8 @@
 <span class="c">ville      :</span> Reims, France
 
 <span class="p">$</span> <span class="k">ls competences/</span>
-linux  windows  bash  proxmox  cisco  docker  nginx  web  php  css
+linux  windows  bash  proxmox  cisco
+docker  nginx  web  php  css
 
 <span class="p">$</span> <span class="k">_</span></pre>
       </div>
