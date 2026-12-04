@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr" data-accent="sarcelle" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentin VENDEVILLE-PERLOT – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Palette par défaut : SARCELLE (couleurs du CV).
+     Pour changer : dans la balise <html> tout en haut, remplace data-accent="sarcelle"
+     par "violet", "orange" ou "rouge". */
+  :root{
+    --accent:#7c3aed; --accent-soft:#f0e9fd; --ink:#16131f; --muted:#6b6880;
+    --bg:#f3f0fa; --bg2:#f8f7fb; --card:#ffffff; --line:#e3dff0; --icon-bg:#ece6fb;
+    --term:#16131f; --term-ink:#e9e6f5;
+    --f-title:"Space Grotesk",system-ui,sans-serif;
+    --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  [data-theme="dark"]{
+    --accent:#a78bfa; --accent-soft:#2a2146; --ink:#f3f4f6; --muted:#9a96b0;
+    --bg:#14111f; --bg2:#0f0d17; --card:#1d1930; --line:#342e4d; --icon-bg:#2d2549;
+    --term:#0b0910; --term-ink:#e9e6f5;
+  }
+  /* Palette SARCELLE : reprend les couleurs du CV */
+  [data-accent="sarcelle"]{
+    --accent:#0b6b66; --accent2:#3fb0a5; --accent-soft:#e2f3f0; --ink:#0f2524; --muted:#5a6e6c;
+    --bg:#f2f8f7; --bg2:#fbfdfd; --card:#ffffff; --line:#d9e8e6; --icon-bg:#dff1ee;
+    --term:#0a2a29; --term-ink:#e4f4f1;
+  }
+  [data-accent="sarcelle"][data-theme="dark"]{
+    --accent:#5fd3c4; --accent2:#2fa598; --accent-soft:#0f2f31; --ink:#ecf6f5; --muted:#93acaa;
+    --bg:#071a1d; --bg2:#051216; --card:#0d2427; --line:#1c3a3e; --icon-bg:#123438;
+    --term:#041012; --term-ink:#e4f4f1;
+  }
+  /* finitions propres à la palette sarcelle */
+  [data-accent="sarcelle"] h1 .acc,[data-accent="sarcelle"] h2 em{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-accent="sarcelle"][data-theme="dark"] h1 .acc,[data-accent="sarcelle"][data-theme="dark"] h2 em{
+    background-image:linear-gradient(90deg,#5fd3c4,#a7efe4)}
+  [data-accent="sarcelle"] .btn.primary,[data-accent="sarcelle"] .logo,[data-accent="sarcelle"] .dl{
+    background:linear-gradient(135deg,#0b6b66,#3fb0a5);color:#fff}
+  [data-accent="sarcelle"] .term .p,[data-accent="sarcelle"] .reveal summary{color:#5fd3c4}
+  [data-accent="sarcelle"] .term{border-color:color-mix(in srgb,#3fb0a5 35%,transparent)}
+  [data-accent="sarcelle"] .card{box-shadow:0 1px 2px rgba(10,42,41,.04),0 8px 24px rgba(10,42,41,.05)}
+  [data-accent="sarcelle"][data-theme="dark"] .card{box-shadow:none;background:linear-gradient(180deg,#0f292c,#0c2124)}
+  [data-accent="sarcelle"] .card::before{background:linear-gradient(180deg,var(--accent2),var(--accent))}
+  [data-accent="sarcelle"] .kpi b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-accent="sarcelle"] .s-fw{fill:#0b6b66}
+  [data-accent="sarcelle"] .s-fw-t,[data-accent="sarcelle"] .s-fw + text + text{fill:#fff}
+  [data-accent="orange"]{
+    --accent:#ea580c; --accent-soft:#fff0e6; --bg:#fbf3ee; --bg2:#fcf8f5; --icon-bg:#ffe8d9; --line:#efe1d6;
+  }
+  [data-accent="orange"][data-theme="dark"]{
+    --accent:#fb923c; --accent-soft:#3a2314; --bg:#1a1410; --bg2:#130f0c; --card:#261f19; --line:#403428; --icon-bg:#3d2a1b;
+  }
+  [data-accent="rouge"]{
+    --accent:#dc2626; --accent-soft:#fdeaea; --bg:#fbf1f1; --bg2:#fcf7f7; --icon-bg:#fde2e2; --line:#f0dede;
+  }
+  [data-accent="rouge"][data-theme="dark"]{
+    --accent:#f87171; --accent-soft:#3b1616; --bg:#1a1111; --bg2:#130d0d; --card:#261a1a; --line:#402a2a; --icon-bg:#3d1f1f;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--f-body);color:var(--ink);line-height:1.55;min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),
+      radial-gradient(700px 400px at -5% 40%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    background-attachment:fixed}
+  /* trame de points discrète */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+    background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1px);
+    background-size:28px 28px;
+    mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  /* ===== NAV flottante en pilule ===== */
+  header{position:sticky;top:14px;z-index:10;padding:0 20px}
+  nav{max-width:1100px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:8px 10px 8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(0,0,0,.12)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-weight:600;font-size:15px;white-space:nowrap}
+  .logo{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg2);
+    display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .links{display:flex;gap:4px;list-style:none;font-size:13.5px}
+  .links a{padding:8px 14px;border-radius:999px;color:var(--muted);transition:.2s;display:block}
+  .links a:hover{color:var(--ink);background:var(--accent-soft)}
+  .links a.active{color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .links small{font-size:10px;opacity:.7}
+  .has-sub{position:relative}
+  .sub{position:absolute;top:100%;left:0;min-width:210px;list-style:none;padding:8px;margin-top:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.25);
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+  .sub::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px} /* pont pour garder le survol */
+  .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+  .sub a{border-radius:10px;padding:10px 14px}
+  #theme{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    cursor:pointer;font-size:15px;transition:.2s}
+  #theme:hover{transform:rotate(20deg)}
+
+  /* ===== HERO ===== */
+  .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center;padding:90px 0 80px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--accent);
+    padding:6px 14px;border-radius:6px;background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+  .badge::before{content:">";font-weight:700}
+  h1{font-family:var(--f-title);font-size:64px;line-height:1.02;letter-spacing:-.04em;margin:24px 0 16px}
+  h1 .acc{color:var(--accent);display:block}
+  .role{font-family:var(--f-mono);font-size:15px;color:var(--muted);margin-bottom:22px}
+  .role b{color:var(--ink);font-weight:500}
+  .cursor{display:inline-block;width:9px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{color:var(--muted);font-size:17px;max-width:500px;margin-bottom:32px}
+  .lead strong{color:var(--ink);font-weight:600}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .btn{padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:var(--accent);color:var(--bg2);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .btn.primary:hover{transform:translateY(-2px) scale(1.02)}
+  .btn.ghost{border:1.5px solid var(--line);background:transparent}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap}
+  .meta div{font-size:13px;color:var(--muted);padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+
+  /* fenêtre terminal à la place de la photo */
+  .visual{position:relative}
+  .visual::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:22px;
+    border:1.5px solid var(--accent);opacity:.45;transform:rotate(2.5deg)}
+  .term{position:relative;background:var(--term);color:var(--term-ink);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+  .term .bar{display:flex;align-items:center;gap:7px;padding:13px 16px;background:rgba(255,255,255,.05);
+    font-family:var(--f-mono);font-size:12px;color:#8d89a3}
+  .term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+  .term .bar span{margin-left:10px}
+  .term pre{font-family:var(--f-mono);font-size:13.5px;line-height:1.9;padding:22px 24px 26px;white-space:pre-wrap}
+  .p{color:var(--accent)} .c{color:#8d89a3} .k{color:#e9e6f5}
+  /* Remplace .term par <img src="ta-photo.jpg" alt="Valentin"> si tu veux ta vraie photo */
+
+  /* ===== SECTIONS ===== */
+  section{padding:80px 0}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;
+    margin-bottom:40px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .num{font-family:var(--f-mono);font-size:13px;color:var(--accent);display:block;margin-bottom:10px}
+  h2{font-family:var(--f-title);font-size:42px;letter-spacing:-.035em;line-height:1.05}
+  h2 em{font-style:normal;color:var(--accent)}
+  .head p{color:var(--muted);max-width:380px;font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;
+    transition:.25s;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:.3s}
+  .card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .card:hover::before{transform:scaleY(1)}
+  .card .ico{width:48px;height:48px;border-radius:14px;background:var(--icon-bg);display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+  .card h3{font-family:var(--f-title);font-size:19px;letter-spacing:-.02em}
+  .card .tag{display:inline-block;font-family:var(--f-mono);font-size:11px;color:var(--accent);margin:8px 0 10px;
+    padding:2px 9px;border-radius:5px;background:var(--accent-soft)}
+  .card p{font-size:14px;color:var(--muted)}
+  .card .idx{position:absolute;top:22px;right:24px;font-family:var(--f-mono);font-size:12px;color:var(--muted);opacity:.6}
+
+  .card.empty{border-style:dashed;background:transparent;min-height:180px}
+  .card.empty::before{display:none}
+  .card.empty:hover{transform:none;border-color:var(--line)}
+  section{scroll-margin-top:90px}
+
+  /* page projet */
+  .proj{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+  .proj .card:hover{transform:none}
+  .proj .card:hover::before{transform:scaleY(1)}
+  .proj .term{position:sticky;top:100px}
+  .proj .term .dl{margin:0 18px 18px}
+  .status{display:inline-block;font-family:var(--f-mono);font-size:12px;padding:5px 12px;border-radius:999px;
+    color:var(--accent);background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+  .goal{padding:16px 18px;border-radius:14px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+  .goal b{font-family:var(--f-title);color:var(--accent)}
+  .goal p{margin-top:4px;color:var(--ink)}
+  .feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px;color:var(--muted)}
+  .feat li::before{content:"▸";color:var(--accent);margin-right:8px}
+  .card .tag + .tag{margin-left:4px}
+  pre.amber{color:#f5b83d}
+  @media(max-width:960px){.proj{grid-template-columns:1fr}.proj .term{position:static}}
+
+  /* parcours : cartes horizontales */
+  .explore .grid{grid-template-columns:1fr 1fr 1fr}
+  .go{display:flex;flex-direction:column;justify-content:space-between;min-height:210px}
+  .go .arrow{margin-top:22px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;transition:.25s;font-size:17px}
+  .go:hover .arrow{background:var(--accent);color:var(--bg2);border-color:var(--accent);transform:rotate(-45deg)}
+
+  footer{padding:30px 0 40px;text-align:center;border-top:1px solid var(--line);
+    font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero{grid-template-columns:1fr;gap:50px;padding-top:50px}
+    h1{font-size:46px}
+    .grid,.explore .grid{grid-template-columns:1fr}
+    .visual::before{display:none}
+    h2{font-size:34px}
+  }
+
+  .reveal summary{list-style:none;cursor:pointer;padding:14px 18px;border-radius:14px;font-family:var(--f-mono);font-size:14px;
+    color:var(--accent);background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);transition:.2s}
+  .reveal summary::-webkit-details-marker{display:none}
+  .reveal summary:hover{background:var(--accent);color:var(--bg2)}
+  .reveal[open] summary{margin-bottom:12px}
+  .reveal .hide,.reveal[open] summary span:first-child{display:none}
+  .reveal[open] .hide{display:inline}
+  .dl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 18px;border-radius:14px;
+    background:var(--accent);color:var(--bg2);font-weight:600;text-decoration:none;transition:.2s}
+  .dl small{font-family:var(--f-mono);opacity:.75}
+  .dl:hover{transform:translateY(-2px)}
+
+  /* ===== Page Homelab Proxmox ===== */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .kpi b{display:block;font-family:var(--f-title);font-size:36px;line-height:1;color:var(--accent);margin-bottom:8px}
+  .kpi span{font-size:13.5px;color:var(--muted)}
+  .spec{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin-top:16px;font-size:14px}
+  .spec dt{font-family:var(--f-mono);font-size:12px;color:var(--accent);padding-top:2px}
+  .spec dd{color:var(--ink);padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .spec dd:last-of-type{border-bottom:0;padding-bottom:0}
+  .subhead{display:flex;align-items:center;gap:12px;font-family:var(--f-title);font-size:26px;letter-spacing:-.02em;margin:56px 0 18px}
+  .subhead span{font-family:var(--f-mono);font-size:12px;color:var(--accent);padding:4px 9px;border-radius:6px;background:var(--accent-soft)}
+  .card.arch{padding:26px}
+  .card.arch:hover,.blocks .card:hover,.learn .card:hover{transform:none}
+  .arch svg{width:100%;height:auto;display:block}
+  .s-t{font-family:var(--f-body);font-size:14px;fill:var(--ink)}
+  .s-b{font-family:var(--f-title);font-weight:600;font-size:15px}
+  .s-m{font-size:12px;fill:var(--muted)}
+  .s-node{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  .s-link{stroke:var(--muted);stroke-width:1.6;opacity:.7}
+  .s-arrow{fill:var(--accent)}
+  .s-ts{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+  .s-ts-t{font-family:var(--f-mono);font-size:11.5px;fill:var(--accent)}
+  .s-host{fill:color-mix(in srgb,var(--accent) 5%,transparent);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:7 5;opacity:.95}
+  .s-host-t{font-family:var(--f-mono);font-size:12px;font-weight:500;fill:var(--accent);letter-spacing:.08em}
+  .s-tag{fill:var(--accent-soft);stroke:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .s-tag-t{font-family:var(--f-mono);font-size:10.5px;fill:var(--accent)}
+  .s-fw{fill:var(--accent);opacity:.95}
+  .s-fw-t{font-family:var(--f-title);font-weight:700;font-size:17px;fill:var(--bg2)}
+  .s-fw + text + text{fill:var(--bg2);opacity:.8}
+  .s-lan{fill:color-mix(in srgb,var(--accent) 10%,var(--card));stroke:color-mix(in srgb,var(--accent) 55%,transparent);stroke-width:1.5}
+  .s-dmz{fill:color-mix(in srgb,#f59e0b 12%,var(--card));stroke:#f59e0b;stroke-width:1.5}
+  .s-v30{fill:transparent;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5;opacity:.8}
+  .s-svc{fill:var(--card);stroke:var(--line)}
+  .s-block{fill:#ef4444}
+  .s-block-t{fill:#fff;font-weight:700;font-size:14px}
+  .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  .rules div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .rules b{color:var(--ink);font-weight:600}
+  .rules i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:#fff}
+  .rules i.no{background:#ef4444}.rules i.ok{background:#22c55e}
+  .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .blocks h3{margin-bottom:14px}
+  .feat.one{grid-template-columns:1fr;gap:10px}
+  .learn{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .learn .card p{margin-top:8px;font-size:14.5px}
+  .next{display:flex;flex-wrap:wrap;gap:10px}
+  .next span{padding:12px 18px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);background:var(--accent-soft);font-size:14px}
+  code{font-family:var(--f-mono);font-size:.9em;color:var(--accent)}
+  @media(max-width:960px){
+    .kpis,.rules{grid-template-columns:1fr 1fr}
+    .blocks,.learn{grid-template-columns:1fr}
+  }
+  .tag.live,.status.live{color:#16a34a;background:color-mix(in srgb,#22c55e 14%,transparent);border-color:color-mix(in srgb,#22c55e 50%,transparent)}
+  [data-theme="dark"] .tag.live,[data-theme="dark"] .status.live{color:#4ade80}
+  .live-dot{font-size:10px;color:#22c55e;margin-left:4px}
+  .hosting{display:flex;align-items:center;gap:16px;margin-top:14px;padding:18px 20px;border-radius:14px;
+    border:1.5px dashed #22c55e;background:color-mix(in srgb,#22c55e 10%,transparent)}
+  .hosting b{display:block;font-family:var(--f-title);font-size:20px;color:#16a34a;letter-spacing:-.01em}
+  [data-theme="dark"] .hosting b{color:#4ade80}
+  .hosting small{font-size:13px;color:var(--muted)}
+  .pulse{flex:none;width:14px;height:14px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;counter-reset:st}
+  .timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+  .timeline li{position:relative;padding-top:34px;counter-increment:st}
+  .timeline li::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+  .timeline li.now::before{background:#22c55e;border-color:#22c55e;box-shadow:0 0 0 6px color-mix(in srgb,#22c55e 20%,transparent)}
+  .timeline b{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+  .timeline li.now b::after{content:" · en cours";color:#22c55e}
+  .timeline h3{font-family:var(--f-title);font-size:17px;margin:6px 0}
+  .timeline p{font-size:14px;color:var(--muted)}
+  @media(max-width:960px){.timeline{grid-template-columns:1fr 1fr}.timeline::before{display:none}}
+  .honest{display:flex;align-items:center;gap:20px;margin:0 0 80px;padding:22px 26px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line)}
+  .honest .ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--icon-bg);display:grid;place-items:center;font-size:22px}
+  .honest b{font-family:var(--f-title);font-size:17px}
+  .honest p{font-size:14.5px;color:var(--muted);margin-top:4px}
+  .honest p strong{color:var(--ink)}
+  .honest .status{flex:none;white-space:nowrap}
+  @media(max-width:960px){.honest{flex-direction:column;align-items:flex-start}}
+  .subjects{display:grid;gap:10px;margin-bottom:24px}
+  .subjects>div{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:start;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+  .subjects span{font-family:var(--f-mono);font-size:12px;color:var(--accent);padding-top:4px}
+  .subjects p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+  .subjects i{font-style:normal;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+  @media(max-width:700px){.subjects>div{grid-template-columns:1fr;gap:8px}}
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .offer h3{font-size:26px;margin:16px 0 8px}
+  .offer p{font-size:14.5px}
+  .offer:hover{transform:none}
+  .domains{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .domains .card p{margin-top:8px}
+  .contact-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:56px;padding:28px 32px;border-radius:20px;
+    background:linear-gradient(135deg,#0b6b66,#3fb0a5);color:#fff}
+  .contact-cta b{font-family:var(--f-title);font-size:22px}
+  .contact-cta p{opacity:.85;font-size:14px;margin-top:4px}
+  .contact-cta .btn.primary{background:#fff;color:#0b6b66;box-shadow:none}
+  @media(max-width:960px){.offers,.domains{grid-template-columns:1fr}.contact-cta{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#accueil">
+      <span class="logo">VV</span>
+      <span>Valentin V-P</span>
+    </a>
+    <ul class="links">
+      <li><a class="active" href="#accueil">Accueil</a></li>
+      <li><a href="#ecole">ESGI</a></li>
+      <li><a href="#a-propos-de-moi">À propos de moi</a></li>
+      <li><a href="#entreprise">Entreprise <span class="live-dot">● recherche</span></a></li>
+      <li><a href="#certifications">Mes certifications</a></li>
+      <li class="has-sub">
+        <a href="#projets">Mes projets <small>▾</small></a>
+        <ul class="sub">
+          <li><a href="#projet-b1">Projet B1 cours <span class="live-dot">● en cours</span></a></li>
+          <li><a href="#projet-individuel">Bash Toolbox <span class="live-dot">● en amélioration</span></a></li>
+          <li><a href="#projet-proxmox">Homelab Proxmox <span class="live-dot">● en cours</span></a></li>
+        </ul>
+      </li>
+    </ul>
+    <button id="theme" aria-label="Changer de thème">🌙</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<div id="home">
+
+  <!-- ACCUEIL -->
+  <div class="hero" id="accueil">
+    <div>
+      <span class="badge">ESGI / SKOLAE</span>
+      <h1>Valentin <span class="acc">VENDEVILLE-PERLOT</span></h1>
+      <p class="role">Étudiant en IT · <b>Recherche d'alternance et de stage</b><span class="cursor"></span></p>
+      <p class="lead">Passionné par la structure générale de l'IT, plus particulièrement le <strong>réseau</strong>, <strong>Proxmox</strong>, les serveurs <strong>Linux / Windows</strong>, <strong>Cisco</strong> et <strong>Docker</strong>.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projets">Mes réalisations <span>→</span></a>
+        <a class="btn ghost" href="mailto:valentinvendevillepro51@gmail.com">✉ Me contacter</a>
+      </div>
+      <div class="meta">
+        <div>✉ valentinvendevillepro51@gmail.com</div>
+        <div>📍 Reims, France</div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>valentin@esgi: ~</span></div>
+<pre><span class="p">$</span> <span class="k">whoami</span>
+<span class="c">valentin-vendeville-perlot</span>
+
+<span class="p">$</span> <span class="k">cat profil.txt</span>
+<span class="c">formation  :</span> ESGI / SKOLAE
+<span class="c">domaine    :</span> Systèmes &amp; réseaux
+<span class="c">recherche  :</span> alternance, stage
+<span class="c">ville      :</span> Reims, France
+
+<span class="p">$</span> <span class="k">ls competences/</span>
+linux  windows  bash  proxmox  cisco  docker  web  php  css
+
+<span class="p">$</span> <span class="k">_</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPÉTENCES -->
+  <section id="apropos">
+    <div class="head">
+      <div>
+        <span class="num">01 / compétences</span>
+        <h2>Ce que je <em>maîtrise</em></h2>
+      </div>
+      <p>Technologies et outils maîtrisés dans le domaine des systèmes et réseaux informatiques.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="idx">01</span><div class="ico">🐧</div><h3>Linux / Windows</h3><span class="tag">Systèmes</span><p>Administration système</p></div>
+      <div class="card"><span class="idx">02</span><div class="ico">⌨️</div><h3>Bash</h3><span class="tag">Scripting</span><p>Automatisation de tâches</p></div>
+      <div class="card"><span class="idx">03</span><div class="ico">⚙️</div><h3>Proxmox</h3><span class="tag">Virtualisation</span><p>Hyperviseur open-source</p></div>
+      <div class="card"><span class="idx">04</span><div class="ico">🌐</div><h3>Cisco</h3><span class="tag">Réseaux</span><p>Configuration et maintenance</p></div>
+      <div class="card"><span class="idx">05</span><div class="ico">🐳</div><h3>Docker</h3><span class="tag">Conteneurs</span><p>Déploiement d'applications</p></div>
+      <div class="card"><span class="idx">06</span><div class="ico">💻</div><h3>Web / PHP / CSS</h3><span class="tag">Développement</span><p>Création de sites et applications web</p></div>
+    </div>
+  </section>
+
+  <!-- EXPLOREZ MON PARCOURS -->
+  <section id="esgi" class="explore">
+    <div class="head">
+      <div>
+        <span class="num">02 / parcours</span>
+        <h2>Explorez mon <em>parcours</em></h2>
+      </div>
+      <p>Ma formation, mes projets et mes procédures techniques.</p>
+    </div>
+    <div class="grid">
+      <a class="card go" href="#ecole"><div><div class="ico">🎓</div><h3>Formation ESGI</h3><p style="margin-top:10px">Découvrez mon parcours à l'ESGI</p></div><span class="arrow">→</span></a>
+      <a class="card go" href="#projets"><div><div class="ico">🖥️</div><h3>Projets techniques</h3><p style="margin-top:10px">Mes réalisations et laboratoires</p></div><span class="arrow">→</span></a>
+      <a class="card go" href="#projets"><div><div class="ico">🛠️</div><h3>Procédures techniques</h3><p style="margin-top:10px">Proxmox, Linux / Windows, Cisco, Docker</p></div><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCE -->
+  <div class="honest">
+    <div class="ico">🤝</div>
+    <div>
+      <b>Transparence sur ce site</b>
+      <p>Cette version du portfolio a été conçue avec l'aide de l'IA. Pour aller plus loin, je développe actuellement <strong>ma propre version, codée entièrement à la main</strong> en HTML, CSS et JavaScript.</p>
+    </div>
+    <span class="status live">● Version faite main en cours</span>
+  </div>
+
+</div><!-- fin #home : la page s'arrête ici -->
+
+  <!-- Sections à compléter -->
+  <section id="ecole" hidden>
+    <div class="head">
+      <div>
+        <span class="num">ESGI / Reims</span>
+        <h2>Mon école · <em>ESGI Reims</em></h2>
+      </div>
+      <p>L'École Supérieure de Génie Informatique : une école d'informatique post-bac, avec des diplômes reconnus par l'État.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>2</b><span>cycles : Bachelor (bac +3) et MSc (bac +5)</span></div>
+      <div class="kpi"><b>6</b><span>spécialisations proposées à Reims</span></div>
+      <div class="kpi"><b>RNCP</b><span>titres de niveau 6 et 7 reconnus par l'État</span></div>
+      <div class="kpi"><b>100 %</b><span>des formations ouvertes à l'alternance</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="card">
+        <span class="status live">● 1re année · 2026 – 2027</span>
+        <h3 style="margin-top:18px">Ma formation</h3>
+        <p style="margin:10px 0 14px">Je suis en <strong>première année de Bachelor Informatique</strong> à l'ESGI Reims. Le tronc commun couvre le développement, les systèmes, les réseaux et la cybersécurité, avant une spécialisation en 3e année.</p>
+        <p style="margin:0 0 18px">Mon objectif est de me spécialiser en <strong>Systèmes, Réseaux et Cloud Computing</strong> ou en <strong>Cybersécurité</strong>, puis de poursuivre jusqu'au bac +5 en alternance.</p>
+        <div class="goal">
+          <b>🎯 Mon objectif à l'ESGI</b>
+          <p>Bachelor puis MSc en alternance, pour devenir administrateur réseaux, puis RSSI.</p>
+        </div>
+        <p style="margin-top:16px"><a href="#a-propos-de-moi" style="color:var(--accent)">Voir les matières que j'étudie →</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Les spécialisations</h3>
+        <dl class="spec">
+          <dt>Bachelor 3</dt><dd>Systèmes, Réseaux et Cloud Computing</dd>
+          <dt>Bachelor 3</dt><dd>Cybersécurité</dd>
+          <dt>Bachelor 3</dt><dd>Architecture des Logiciels</dd>
+          <dt>MSc</dt><dd>Systèmes, Réseaux et Cloud Computing</dd>
+          <dt>MSc</dt><dd>Cybersécurité</dd>
+          <dt>MSc</dt><dd>Ingénierie des Logiciels</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>01</span> Mon parcours prévu</h3>
+    <ol class="timeline">
+      <li class="now"><b>2026 – 2027</b><h3>Bachelor 1</h3><p>Tronc commun : systèmes, réseaux, développement, données et IA.</p></li>
+      <li><b>2027 – 2028</b><h3>Bachelor 2</h3><p>Approfondissement, en alternance à partir de septembre 2027.</p></li>
+      <li><b>2028 – 2029</b><h3>Bachelor 3</h3><p>Spécialisation visée : Systèmes, Réseaux et Cloud ou Cybersécurité.</p></li>
+      <li><b>2029 – 2031</b><h3>MSc</h3><p>Bac +5 en Cybersécurité ou en Systèmes, Réseaux et Cloud.</p></li>
+    </ol>
+
+    <h3 class="subhead"><span>02</span> Le campus de Reims</h3>
+    <div class="blocks">
+      <div class="card">
+        <div class="ico">🔐</div><h3>HackLab cybersécurité</h3>
+        <ul class="feat one">
+          <li>Pare-feu WatchGuard</li>
+          <li>Flipper Zero pour les travaux pratiques</li>
+          <li>Infrastructure serveur avec 3 To de RAM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🏛️</div><h3>Deux sites en centre-ville</h3>
+        <ul class="feat one">
+          <li>Site historique dans une ancienne maison de Champagne</li>
+          <li>Site Quai 12, inauguré en 2024</li>
+          <li>À 45 minutes de Paris en TGV</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">💻</div><h3>Les équipements</h3>
+        <ul class="feat one">
+          <li>3 salles informatiques, dont une salle iMac</li>
+          <li>Amphithéâtre de 140 places</li>
+          <li>Espaces de coworking et terrasse avec vue sur la cathédrale</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>03</span> Un accompagnement vers l'entreprise</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">🤝</div><h3>Relations entreprises</h3><p>Speed meetings, événements de recrutement, coaching individuel, ateliers de recherche d'emploi et relecture de CV.</p></div>
+      <div class="card"><div class="ico">💼</div><h3>Alternance accompagnée</h3><p>Toutes les formations sont accessibles en alternance, avec un accompagnement dans la recherche d'entreprise. <a href="#entreprise" style="color:var(--accent)">Ma recherche →</a></p></div>
+    </div>
+
+    <a class="dl" style="margin-top:32px" href="https://esgi.fr/campus/reims" target="_blank" rel="noopener">🏫 Découvrir le campus ESGI Reims <small>esgi.fr ↗</small></a>
+  </section>
+
+  <section id="entreprise" hidden>
+    <div class="head">
+      <div>
+        <span class="num">Entreprise / recherche</span>
+        <h2>Je recherche une <em>entreprise</em></h2>
+      </div>
+      <p>Étudiant en Bachelor Informatique à l'ESGI Reims, je cherche un stage puis une alternance en systèmes et réseaux.</p>
+    </div>
+
+    <div class="hosting" style="margin:0 0 24px"><span class="pulse"></span><div><b>Disponible pour un stage et une alternance</b><small>Cloud · Réseaux · Cybersécurité · DevOps</small></div></div>
+
+    <div class="offers">
+      <div class="card offer">
+        <span class="status">📅 Stage</span>
+        <h3>Juin → août 2027</h3>
+        <p>Un stage d'environ 3 mois pour mettre en pratique ce que j'apprends en cours et sur mon homelab, au sein d'une équipe IT.</p>
+      </div>
+      <div class="card offer">
+        <span class="status live">🤝 Alternance</span>
+        <h3>À partir de septembre 2027</h3>
+        <p>Une alternance pour la suite de mon cursus à l'ESGI, avec l'objectif de poursuivre jusqu'au Mastère Réseaux &amp; Cybersécurité.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>01</span> Domaines recherchés</h3>
+    <div class="domains">
+      <div class="card"><div class="ico">☁️</div><h3>Cloud</h3><p>Virtualisation, hébergement de services, infrastructures à la demande.</p></div>
+      <div class="card"><div class="ico">🌐</div><h3>Réseaux</h3><p>VLAN, routage, pare-feu, administration et supervision du réseau.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Cybersécurité</h3><p>Segmentation, durcissement des serveurs, analyse de risques (EBIOS RM).</p></div>
+      <div class="card"><div class="ico">⚙️</div><h3>DevOps</h3><p>Conteneurs Docker, serveur web Nginx, automatisation en Bash, versioning avec Git, déploiement.</p></div>
+    </div>
+
+    <h3 class="subhead"><span>02</span> Ce que j'apporte déjà</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">🖥️</div><h3>Un homelab en production</h3><p>Proxmox, pfSense, VLAN, DMZ, Nginx, supervision : une infrastructure construite et documentée seul. <a href="#projet-proxmox" style="color:var(--accent)">Voir le projet →</a></p></div>
+      <div class="card"><div class="ico">⌨️</div><h3>Le réflexe de l'automatisation</h3><p>Un script Bash qui gère l'administration de mon poste Linux au quotidien. <a href="#projet-individuel" style="color:var(--accent)">Voir la Toolbox →</a></p></div>
+      <div class="card"><div class="ico">🙋</div><h3>Le sens du service</h3><p>Plus de 2 ans en relation client (accueil, restauration, commerce) : écoute, patience et travail en équipe.</p></div>
+      <div class="card"><div class="ico">🎓</div><h3>L'envie d'apprendre</h3><p>Formations en parallèle des cours, comme EBIOS Risk Manager de l'ANSSI, et une curiosité constante.</p></div>
+    </div>
+
+    <div class="contact-cta">
+      <div>
+        <b>Vous avez une offre ou une question ?</b>
+        <p>Basé à Reims · réponse rapide par e-mail</p>
+      </div>
+      <a class="btn primary" href="mailto:valentinvendevillepro51@gmail.com?subject=Stage%20%2F%20alternance">✉ Me contacter <span>→</span></a>
+    </div>
+  </section>
+  <!-- À PROPOS DE MOI (cachée tant qu'on ne clique pas sur « À propos de moi » dans le menu) -->
+  <section id="a-propos-de-moi" hidden>
+    <div class="head">
+      <div>
+        <span class="num">À propos / moi</span>
+        <h2>À propos de <em>moi</em></h2>
+      </div>
+      <p>Valentin VENDEVILLE-PERLOT · B1 SKOLAE / ESGI</p>
+    </div>
+    <div class="proj" style="grid-template-columns:1fr">
+      <div class="card">
+        <span class="status">🎓 Bachelor Génie informatique · 1ère année</span>
+        <h3 style="margin-top:18px">Mon profil</h3>
+        <p style="margin:10px 0 14px">Actuellement en première année de Bachelor Génie informatique à l'ESGI. Après un bac général (spécialités SES et HGGSP), mon parcours est bien différent de l'informatique.</p>
+        <p style="margin:0 0 14px">J'ai commencé par un semestre en éco-gestion à la fac, mais j'ai toujours été passionné par les PC et tout ce qui touche à l'informatique. J'ai donc décidé de m'orienter vers quelque chose qui me fait plaisir. Entre-temps, j'ai pris une année de césure pendant laquelle j'ai travaillé dans la restauration, dans le commerce et en intérim.</p>
+        <p style="margin:0 0 14px">Aujourd'hui, à l'ESGI, j'apprends toutes les bases de l'IT.</p>
+        <p style="margin:0 0 14px">De mon côté, j'apprends en annexe : Docker, des scripts Bash pour optimiser mon Linux (ma <a href="#projet-individuel" style="color:var(--accent)">Toolbox</a>, un script pour tout gérer sur mon PC), <a href="#projet-proxmox" style="color:var(--accent)">Proxmox pour un serveur personnel</a> (projet en cours), et Linux.</p>
+        <p style="margin:0 0 18px">Curieux et méthodique, mon objectif est de devenir administrateur réseaux, puis RSSI. Le cloud m'intéresse aussi beaucoup. Je compte aller jusqu'à bac +5 pour me spécialiser en cybersécurité et en réseaux.</p>
+
+        <h3 style="margin:0 0 10px;font-size:16px">Ce que j'apprends en cours</h3>
+        <p style="margin:0 0 16px">Ma première année couvre toutes les bases de l'informatique : les <strong>systèmes</strong> (Linux, Windows, virtualisation et gestion de parc), les <strong>réseaux et la cybersécurité</strong>, le <strong>développement</strong> (algorithmique, C, web, VBA), les <strong>données</strong> et l'<strong>IA</strong>, sans oublier le travail en équipe à travers le projet annuel.</p>
+        <div class="subjects">
+          <div><span>Systèmes et réseaux</span><p><i>Linux</i><i>Administration Windows</i><i>Architecture des réseaux</i><i>Virtualisation et parc informatique</i><i>Cybersécurité</i></p></div>
+          <div><span>Développement</span><p><i>Algorithmique</i><i>Langage C</i><i>HTML · CSS · PHP</i><i>JavaScript · API · JSON</i><i>Architecture web</i><i>VBA Excel</i><i>Git · GitHub</i></p></div>
+          <div><span>Données et IA</span><p><i>Modélisation de BDD</i><i>SQL</i><i>Introduction à l'IA</i><i>Prompt engineering et éthique</i></p></div>
+          <div><span>Fondamentaux</span><p><i>Circuits logiques et architecture</i><i>Mathématiques</i><i>Anglais</i><i>Connaissance de l'entreprise</i><i>Gestion de projet en groupe</i></p></div>
+        </div>
+
+        <div class="goal">
+          <b>🎯 Mon objectif</b>
+          <p>Administrateur réseaux, puis RSSI.</p>
+        </div>
+
+        <h3 style="margin:22px 0 10px;font-size:16px">Ce qui m'intéresse</h3>
+        <ul class="feat">
+          <li>Administration réseaux</li>
+          <li>Cloud</li>
+          <li>Cybersécurité (bac +5)</li>
+          <li><a href="#projet-proxmox" style="color:var(--accent)">Serveur personnel (Proxmox)</a></li>
+        </ul>
+
+        <div style="margin-top:20px"><span class="tag">Docker</span> <span class="tag">Bash</span> <span class="tag">Proxmox</span> <span class="tag">Linux</span></div>
+        <div style="margin-top:20px"><a class="dl" href="https://www.esgi.fr/campus-reims.html" target="_blank" rel="noopener">🏫 Campus ESGI Reims</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <!-- Cachée tant qu'on ne clique pas sur « Mes certifications » dans le menu -->
+  <section id="certifications" hidden>
+    <div class="head">
+      <div>
+        <span class="num">03 / certifications</span>
+        <h2>Mes <em>certifications</em></h2>
+      </div>
+      <p>Formations et certifications obtenues au cours de mon parcours.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="idx">01</span><div class="ico">🏅</div><h3>AI Fluency</h3><span class="tag">Anthropic</span><p>Certification sur l'utilisation efficace et responsable de l'IA</p></div>
+      <div class="card"><span class="idx">02</span><div class="ico">🛡️</div><h3>EBIOS Risk Manager</h3><span class="tag">ANSSI · Club EBIOS</span> <span class="tag live">● En cours</span><p>MOOC d'introduction à l'analyse de risques cyber : identifier, évaluer et gérer les risques (34 leçons)</p></div>
+      <div class="card empty"></div>
+    </div>
+  </section>
+  <!-- PROJETS (cachés tant qu'on ne clique pas sur « Mes projets ») -->
+  <section id="projets" hidden>
+    <div class="head">
+      <div>
+        <span class="num">04 / projets</span>
+        <h2>Mes <em>projets</em></h2>
+      </div>
+      <p>Mes réalisations techniques.</p>
+    </div>
+    <div class="grid">
+      <a class="card go" href="#projet-b1"><div><div class="ico">📚</div><h3>Projet B1 · Mini Party Games</h3><span class="tag">ESGI</span> <span class="tag live">● En cours</span><p>Jeu vidéo 3D multijoueur en équipe sous Godot</p></div><span class="arrow">→</span></a>
+      <a class="card go" href="#projet-individuel"><div><div class="ico">🧑‍💻</div><h3>Bash Toolbox</h3><span class="tag">Personnel</span> <span class="tag live">● En amélioration</span><p>Un menu Bash pour administrer mon PC Linux en un seul script</p></div><span class="arrow">→</span></a>
+      <a class="card go" href="#projet-proxmox"><div><div class="ico">🖥️</div><h3>Homelab Proxmox</h3><span class="tag">Personnel</span> <span class="tag live">● En cours</span><p>Mon infrastructure virtualisée : pfSense, VLAN, DMZ, Nginx</p></div><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section id="projet-b1" hidden>
+    <div class="head">
+      <div>
+        <span class="num">04.1 / projets</span>
+        <h2>Projet <em>B1</em> · Mini Party Games</h2>
+      </div>
+      <p>Projet de groupe de fin d'année : un jeu vidéo 3D multijoueur de mini-jeux, développé sous Godot Engine.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>4</b><span>membres dans l'équipe</span></div>
+      <div class="kpi"><b>3D</b><span>multijoueur en ligne et en local</span></div>
+      <div class="kpi"><b>4</b><span>étapes de développement</span></div>
+      <div class="kpi"><b>Mai</b><span>présentation de la version finale</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="card">
+        <span class="status live">● En cours · projet de groupe ESGI</span>
+        <h3 style="margin-top:18px">À propos du projet</h3>
+        <p style="margin:10px 0 14px"><strong>Mini Party Games</strong> (nom provisoire) est un jeu d'ambiance en 3D où plusieurs joueurs s'affrontent dans une suite d'épreuves et de mini-jeux variés, sur différentes cartes.</p>
+        <p style="margin:0 0 18px">Beaucoup de jeux multijoueurs sont difficiles à prendre en main ou ont des règles complexes. Le nôtre veut être <strong>immédiatement jouable</strong>, pour réunir un groupe d'amis en ligne ou en local sans prise de tête.</p>
+        <div class="goal">
+          <b>🎯 But du projet</b>
+          <p>Un jeu équilibré et sans temps mort : le talent compte, mais un joueur occasionnel a une vraie chance de gagner.</p>
+        </div>
+        <div class="hosting"><span class="pulse"></span><div><b>En cours de développement</b><small>Étape 1 : physique de base, identité visuelle et maquette du menu.</small></div></div>
+      </div>
+
+      <div class="card">
+        <h3>Mon rôle : interface et réseau</h3>
+        <dl class="spec">
+          <dt>Menu d'accueil</dt><dd>Quatre boutons : Jouer, Customisation, Options, Quitter</dd>
+          <dt>Options</dt><dd>Qualité graphique 3D, volumes séparés effets et musique, plein écran, touches modifiables</dd>
+          <dt>Réseau</dt><dd>Serveur dédié sur mon <a href="#projet-proxmox" style="color:var(--accent)">homelab Proxmox</a> : salons (lobbies) et synchronisation des joueurs</dd>
+          <dt>Mobile</dt><dd>Étude de l'export Android avec Godot : affichage, performances, tactile</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>01</span> L'équipe</h3>
+    <div class="blocks">
+      <div class="card">
+        <div class="ico">🎮</div><h3>Julien</h3>
+        <span class="tag">Noyau moteur · game feel</span>
+        <ul class="feat one" style="margin-top:12px">
+          <li>Contrôleur de personnage 3D, gravité, sauts, collisions</li>
+          <li>Dash et poussée entre joueurs avec temps de recharge</li>
+          <li>Caméras adaptées à chaque épreuve</li>
+          <li>Organisation de l'équipe et prise en main de GitHub</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:color-mix(in srgb,var(--accent) 55%,var(--line))">
+        <div class="ico">🖥️</div><h3>Valentin <small style="font-family:var(--f-mono);font-size:11px;color:var(--accent)">· moi</small></h3>
+        <span class="tag">Interface · réseau</span>
+        <ul class="feat one" style="margin-top:12px">
+          <li>Menu d'accueil et menu des options</li>
+          <li>Écran de customisation du personnage</li>
+          <li>Serveur dédié hébergé sous Proxmox</li>
+          <li>Tests de compatibilité mobile</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🎨</div><h3>Mathéo et Raphaël</h3>
+        <span class="tag">Design · niveaux · skills</span>
+        <ul class="feat one" style="margin-top:12px">
+          <li>Cartes 3D lisibles et variées</li>
+          <li>Personnages en style low poly, faciles à distinguer</li>
+          <li>Compétences uniques et équilibrées</li>
+          <li>Croquis de concepts, puis tests</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>02</span> Pourquoi Godot Engine</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">⚡</div><h3>Léger et rapide</h3><p>Il se lance instantanément et permet de tester un prototype sans longs temps de compilation.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>Open source</h3><p>Gratuit et libre : aucune licence à payer, aujourd'hui comme demain.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Scènes modulaires</h3><p>Chaque mini-jeu, niveau, personnage ou menu est une brique indépendante, idéale pour un party game.</p></div>
+      <div class="card"><div class="ico">🌐</div><h3>Réseau et physique intégrés</h3><p>Multijoueur haut niveau et physique 3D inclus, avec GDScript, un langage proche de Python.</p></div>
+    </div>
+
+    <h3 class="subhead"><span>03</span> Positionnement</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">🎲</div><h3>Face à Mario Party</h3><p>On garde la variété des mini-jeux, mais on supprime le plateau, jugé trop long et trop basé sur la chance.</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>Face à Pummel Party</h3><p>Même esprit de jeu en ligne entre amis, mais pensé pour les joueurs occasionnels, pas seulement pour les joueurs aguerris.</p></div>
+    </div>
+
+    <h3 class="subhead"><span>04</span> Planning</h3>
+    <ol class="timeline">
+      <li class="now"><b>Fin décembre</b><h3>Cadrage et physique de base</h3><p>Contrôleur 3D, nom définitif, style graphique, maquette du menu principal.</p></li>
+      <li><b>Fin février</b><h3>Prototype réseau</h3><p>Serveur d'hébergement, salons, synchronisation des joueurs, premier mini-jeu.</p></li>
+      <li><b>Fin avril</b><h3>Production de contenu</h3><p>Cartes 3D, compétences, nouveaux mini-jeux ; finalisation de l'interface et du réseau.</p></li>
+      <li><b>Fin mai</b><h3>Tests et version finale</h3><p>Équilibrage, correction des bugs, polissage et démo finale.</p></li>
+    </ol>
+  </section>
+
+  <section id="projet-individuel" hidden>
+    <div class="head">
+      <div>
+        <span class="num">04.2 / projets</span>
+        <h2>Projet <em>individuel</em> · Bash Toolbox</h2>
+      </div>
+      <p>Un menu interactif en Bash qui regroupe toute l'administration de mon PC Linux (Fedora) en un seul script.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>8</b><span>modules dans le menu</span></div>
+      <div class="kpi"><b>264</b><span>lignes de Bash</span></div>
+      <div class="kpi"><b>1</b><span>seul script pour tout gérer</span></div>
+      <div class="kpi"><b>0</b><span>risque en mode simulation</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="card">
+        <span class="status live">● En cours d'amélioration</span>
+        <h3 style="margin-top:18px">À propos du projet</h3>
+        <p style="margin:10px 0 14px">Sur mon PC, je répétais tous les jours les mêmes commandes : mises à jour, nettoyage, sauvegardes, lancement de mes VM et de mes outils de développement. J'ai tout regroupé dans <strong>toolbox.sh</strong>, un menu en Bash où chaque tâche se lance en un chiffre.</p>
+        <p style="margin:0 0 18px">Le script vérifie ce qu'il fait avant d'agir (clé USB branchée, Ollama installé…) et affiche des messages en couleur pour suivre chaque étape.</p>
+        <div class="goal">
+          <b>🎯 But du projet</b>
+          <p>Automatiser mes tâches d'administration quotidiennes et apprendre le scripting Bash sur un vrai besoin.</p>
+        </div>
+        <div class="hosting"><span class="pulse"></span><div><b>En cours d'amélioration</b><small>De nouvelles fonctions sont ajoutées au fil de mes besoins.</small></div></div>
+      </div>
+
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>valentin@fedora: ~ ./toolbox.sh</span></div>
+<pre class="amber">Menu :
+1) Mise a jour du système :
+2) Rapport système :
+3) Nettoyage
+4) Sauvegarde
+5) VM
+6) PHP/XAMP
+7) OLLAMA
+8) Tout arrêter (Fin de session)
+q) Quitter
+Choisissez une option : <span class="cursor" style="height:15px;width:8px;vertical-align:-2px"></span></pre>
+        <a class="dl" download="toolbox.sh" href="data:text/x-shellscript;base64,IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKCiMgQ291bGV1cnMgdXRpbGlzw6llcwpCTFVFPSdcMDMzWzA7MzRtJwpHUkVFTj0nXDAzM1swOzMybScKUkVEPSdcMDMzWzA7MzFtJwpXSElURT0nXDAzM1swOzM3bScKWUVMTE9XPSdcMDMzWzA7MzNtJwpOQz0nXDAzM1swbScgICAjIEF1Y3VuZSBjb3VsZXVyCgpEUllfUlVOPWZhbHNlCgojIExpdCBsJ29wdGlvbiAtLWRyeS1ydW4gYXUgbGFuY2VtZW50CmlmIFsgIiR7MTotfSIgPSAiLS1kcnktcnVuIiBdOyB0aGVuCiAgICBEUllfUlVOPXRydWUKICAgIGVjaG8gLWUgIiR7WUVMTE9XfVtNT0RFIFNJTVVMQVRJT05dIEF1Y3VuZSBjb21tYW5kZSBuZSBzZXJhIGV4w6ljdXTDqWUuJHtOQ30iCmZpCgojIEV4w6ljdXRlIGxhIGNvbW1hbmRlLCBvdSBsJ2FmZmljaGUgZW4gc2ltdWxhdGlvbgpydW4oKSB7CiAgICBpZiBbICIkRFJZX1JVTiIgPSB0cnVlIF07IHRoZW4KICAgICAgICBlY2hvIC1lICIke0JMVUV9W1NJTVVMQVRJT05dJHtOQ30gJCoiCiAgICBlbHNlCiAgICAgICAgIiRAIgogICAgZmkKfQoKd2hpbGUgdHJ1ZTsgZG8KICAgIGNsZWFyCiAgICBlY2hvIC1lICIke1lFTExPV31NZW51IDoiCiAgICBlY2hvIC1lICIke1lFTExPV30xKSBNaXNlIGEgam91ciBkdSBzeXN0w6htZSA6IgogICAgZWNobyAtZSAiJHtZRUxMT1d9MikgUmFwcG9ydCBzeXN0w6htZSA6IgogICAgZWNobyAtZSAiJHtZRUxMT1d9MykgTmV0dG95YWdlIgogICAgZWNobyAtZSAiJHtZRUxMT1d9NCkgU2F1dmVnYXJkZSIKICAgIGVjaG8gLWUgIiR7WUVMTE9XfTUpIFZNIgogICAgZWNobyAtZSAiJHtZRUxMT1d9NikgUEhQL1hBTVAiCiAgICBlY2hvIC1lICIke1lFTExPV303KSBPTExBTUEiCiAgICBlY2hvIC1lICIke1lFTExPV304KSBUb3V0IGFycsOqdGVyIChGaW4gZGUgc2Vzc2lvbikiCiAgICBlY2hvIC1lICIke1lFTExPV31xKSBRdWl0dGVyIgogICAgZWNobyAtZSAiJHtZRUxMT1d9Q2hvaXNpc3NleiB1bmUgb3B0aW9uIDogJHtOQ30iCiAgICByZWFkIGNob2l4CgogICAgY2FzZSAkY2hvaXggaW4KCiAgICAgICAgMSkKICAgICAgICAgICAgZWNobyAtZSAiJHtZRUxMT1d9PT09PT0gTWlzZSDDoCBqb3VyIHN5c3TDqG1lID09PT09JHtOQ30iCiAgICAgICAgICAgIHJ1biBzdWRvIGRuZiB1cGdyYWRlIC15CiAgICAgICAgICAgIHJ1biBmbGF0cGFrIHVwZGF0ZSAteQogICAgICAgICAgICBlY2hvIC1lICIke0dSRUVOfU1pc2Ugw6Agam91ciB0ZXJtaW7DqWUgISR7TkN9IgogICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgIDs7CgogICAgICAgIDIpCiAgICAgICAgICAgIGVjaG8gLWUgIiR7WUVMTE9XfT09PT09IFJhcHBvcnQgc3lzdMOobWUgPT09PT0ke05DfSIKICAgICAgICAgICAgZWNobyAtZSAiJHtCTFVFfVJBTSA6JHtOQ30gJChmcmVlIC1oIHwgYXdrICcvTWVtLyB7cHJpbnQgJDMgIiAvICIgJDJ9JykiCiAgICAgICAgICAgIGVjaG8gLWUgIiR7QkxVRX1DUFUgOiR7TkN9ICQobHNjcHUgfCBncmVwICdNb2RlbCBuYW1lJyB8IGN1dCAtZCc6JyAtZjIgfCB4YXJncykiCiAgICAgICAgICAgIGVjaG8gLWUgIiR7QkxVRX1Nw6ltb2lyZSBkaXNxdWUgOiR7TkN9ICQoZGYgLWggLyB8IGF3ayAnTlI9PTIge3ByaW50ICQzICIgLyAiICQyICIgKCIgJDUgIikifScpIgogICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9SVAgOiR7TkN9ICQoaG9zdG5hbWUgLUkgfCBhd2sgJ3twcmludCAkMX0nKSIKICAgICAgICAgICAgZWNobyAtZSAiJHtHUkVFTn1SYXBwb3J0IHN5c3TDqG1lIHRlcm1pbsOpICEke05DfSIKICAgICAgICAgICAgcmVhZCAtcCAiQXBwdWllIHN1ciBFbnRyw6llIHBvdXIgY29udGludWVyLi4uIgogICAgICAgICAgICA7OwoKICAgICAgICAzKQogICAgICAgICAgICBlY2hvIC1lICIke1lFTExPV309PT09PSBOZXR0b3lhZ2UgPT09PT0ke05DfSIKICAgICAgICAgICAgcnVuIHN1ZG8gZG5mIGF1dG9yZW1vdmUgLXkKICAgICAgICAgICAgcnVuIHN1ZG8gZG5mIGNsZWFuIGFsbAogICAgICAgICAgICBydW4gc3VkbyBqb3VybmFsY3RsIC0tdmFjdXVtLXRpbWU9N2QKICAgICAgICAgICAgcnVuIGZsYXRwYWsgdW5pbnN0YWxsIC0tdW51c2VkIC15CgogICAgICAgICAgICBpZiBbIC1kICIkSE9NRS8ubG9jYWwvc2hhcmUvVHJhc2gvZmlsZXMiIF07IHRoZW4KICAgICAgICAgICAgICAgIHJ1biBybSAtcmYgIiRIT01FLy5sb2NhbC9zaGFyZS9UcmFzaC9maWxlcy8iKgogICAgICAgICAgICAgICAgcnVuIHJtIC1yZiAiJEhPTUUvLmxvY2FsL3NoYXJlL1RyYXNoL2luZm8vIioKICAgICAgICAgICAgICAgIGVjaG8gLWUgIiR7R1JFRU59Q29yYmVpbGxlIHZpZMOpZSBhdmVjIHN1Y2PDqHMgISR7TkN9IgogICAgICAgICAgICBlbHNlCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke1dISVRFfUF1Y3VuZSBjb3JiZWlsbGUgdHJvdXbDqWUgb3UgZMOpasOgIHZpZGUuJHtOQ30iCiAgICAgICAgICAgIGZpCgogICAgICAgICAgICBlY2hvIC1lICIke0dSRUVOfU5ldHRveWFnZSB0ZXJtaW7DqSAhJHtOQ30iCiAgICAgICAgICAgIHJlYWQgLXAgIkFwcHVpZSBzdXIgRW50csOpZSBwb3VyIGNvbnRpbnVlci4uLiIKICAgICAgICAgICAgOzsKCiAgICAgICAgNCkKICAgICAgICAgICAgREVTVD0iL3J1bi9tZWRpYS92YWxlbnRpbi92YWxlbi11c2IiCgogICAgICAgICAgICBpZiBbICEgLWQgIiRERVNUIiBdOyB0aGVuCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke1JFRH1DbMOpIFVTQiAndmFsZW4tdXNiJyBpbnRyb3V2YWJsZS4gQnJhbmNoZS1sYSBldCByw6llc3NhaWUuJHtOQ30iCiAgICAgICAgICAgIGVsc2UKICAgICAgICAgICAgICAgIGVjaG8gLWUgIiR7QkxVRX1DbMOpIGTDqXRlY3TDqWUgOiAkREVTVCR7TkN9IgogICAgICAgICAgICAgICAgZWNobyAtZSAiJHtCTFVFfUVzcGFjZSBsaWJyZSBzdXIgbGEgY2zDqSA6JHtOQ30gJChkZiAtaCAiJERFU1QiIHwgYXdrICdOUj09MiB7cHJpbnQgJDR9JykiCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9VGFpbGxlIGRlIHRvbiBob21lIDoke05DfSAkKGR1IC1zaCAtLWV4Y2x1ZGU9LmNhY2hlICIkSE9NRSIgMj4vZGV2L251bGwgfCBjdXQgLWYxKSIKICAgICAgICAgICAgICAgIHJlYWQgLXAgIkxhbmNlciBsYSBzYXV2ZWdhcmRlID8gKG8vbikgOiAiIHJlcAogICAgICAgICAgICAgICAgaWYgWyAiJHJlcCIgPSAibyIgXTsgdGhlbgogICAgICAgICAgICAgICAgICAgIG1rZGlyIC1wICIkREVTVC9zYXV2ZWdhcmRlX2hvbWUiCiAgICAgICAgICAgICAgICAgICAgcnVuIHJzeW5jIC1hdmggLS1wcm9ncmVzcyAtLWV4Y2x1ZGU9Jy5jYWNoZScgIiRIT01FLyIgIiRERVNUL3NhdXZlZ2FyZGVfaG9tZS8iCiAgICAgICAgICAgICAgICAgICAgcnVuIHN5bmMKICAgICAgICAgICAgICAgICAgICBlY2hvIC1lICIke0dSRUVOfVNhdXZlZ2FyZGUgdGVybWluw6llICEke05DfSIKICAgICAgICAgICAgICAgIGVsc2UKICAgICAgICAgICAgICAgICAgICBlY2hvIC1lICIke1lFTExPV31TYXV2ZWdhcmRlIGFubnVsw6llLiR7TkN9IgogICAgICAgICAgICAgICAgZmkKICAgICAgICAgICAgZmkKICAgICAgICAgICAgcmVhZCAtcCAiQXBwdWllIHN1ciBFbnRyw6llIHBvdXIgY29udGludWVyLi4uIgogICAgICAgICAgICA7OwoKICAgICAgICA1KQogICAgICAgICAgICBWSVJTSD0idmlyc2ggLWMgcWVtdTovLy9zeXN0ZW0iCiAgICAgICAgICAgIHJ1biBzdWRvIHN5c3RlbWN0bCBzdGFydCBsaWJ2aXJ0ZAogICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9Q2hvaXNpc3NleiBsYSBWTSA6JHtOQ30iCiAgICAgICAgICAgIHNlbGVjdCBWTV9OQU1FIGluICQoJFZJUlNIIGxpc3QgLS1hbGwgLS1uYW1lKTsgZG8KICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgIGRvbmUKCiAgICAgICAgICAgIHdoaWxlIHRydWU7IGRvCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke1lFTExPV309PT09PSBWTSA6ICRWTV9OQU1FID09PT09JHtOQ30iCiAgICAgICAgICAgICAgICBlY2hvICIxKSBMYW5jZXIgbGEgVk0iCiAgICAgICAgICAgICAgICBlY2hvICIyKSDDiXRlaW5kcmUgbGEgVk0iCiAgICAgICAgICAgICAgICBlY2hvICIzKSBGb3JjZXIgbCdhcnLDqnQgZGUgbGEgVk0iCiAgICAgICAgICAgICAgICBlY2hvICJyKSBSZXRvdXIiCiAgICAgICAgICAgICAgICByZWFkIC1wICJDaG9pc2lzc2V6IHVuZSBvcHRpb24gOiAiIGNob2l4X3ZtCgogICAgICAgICAgICAgICAgY2FzZSAiJGNob2l4X3ZtIiBpbgogICAgICAgICAgICAgICAgICAgIDEpCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biAkVklSU0ggc3RhcnQgIiRWTV9OQU1FIgogICAgICAgICAgICAgICAgICAgICAgICBzbGVlcCAyCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biB2aXJ0LXZpZXdlciAtLWNvbm5lY3QgcWVtdTovLy9zeXN0ZW0gIiRWTV9OQU1FIiAmIGRpc293bgogICAgICAgICAgICAgICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgICAgICAgICAgICAgIDs7CiAgICAgICAgICAgICAgICAgICAgMikKICAgICAgICAgICAgICAgICAgICAgICAgcnVuICRWSVJTSCBzaHV0ZG93biAiJFZNX05BTUUiCiAgICAgICAgICAgICAgICAgICAgICAgIGVjaG8gIkV4dGluY3Rpb24gZW4gY291cnMuLi4iCiAgICAgICAgICAgICAgICAgICAgICAgIHNsZWVwIDEwCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biBzdWRvIHN5c3RlbWN0bCBzdG9wIGxpYnZpcnRkLnNlcnZpY2UgbGlidmlydGQuc29ja2V0IGxpYnZpcnRkLXJvLnNvY2tldCBsaWJ2aXJ0ZC1hZG1pbi5zb2NrZXQKICAgICAgICAgICAgICAgICAgICAgICAgcmVhZCAtcCAiQXBwdWllIHN1ciBFbnRyw6llIHBvdXIgY29udGludWVyLi4uIgogICAgICAgICAgICAgICAgICAgICAgICA7OwogICAgICAgICAgICAgICAgICAgIDMpCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biAkVklSU0ggZGVzdHJveSAiJFZNX05BTUUiCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biBzdWRvIHN5c3RlbWN0bCBzdG9wIGxpYnZpcnRkLnNlcnZpY2UgbGlidmlydGQuc29ja2V0IGxpYnZpcnRkLXJvLnNvY2tldCBsaWJ2aXJ0ZC1hZG1pbi5zb2NrZXQKICAgICAgICAgICAgICAgICAgICAgICAgcmVhZCAtcCAiQXBwdWllIHN1ciBFbnRyw6llIHBvdXIgY29udGludWVyLi4uIgogICAgICAgICAgICAgICAgICAgICAgICA7OwogICAgICAgICAgICAgICAgICAgIHIpCiAgICAgICAgICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgICAgICAgICAgICAgIDs7CiAgICAgICAgICAgICAgICAgICAgKikKICAgICAgICAgICAgICAgICAgICAgICAgZWNobyAtZSAiJHtSRUR9T3B0aW9uIGludmFsaWRlLiR7TkN9IgogICAgICAgICAgICAgICAgICAgICAgICA7OwogICAgICAgICAgICAgICAgZXNhYwogICAgICAgICAgICBkb25lCiAgICAgICAgICAgIDs7CgogICAgICAgIDYpCiAgICAgICAgICAgIGVjaG8gLWUgIiR7WUVMTE9XfT09PT09IFByb2pldHMgSHRkb2NzIChYQU1QUCArIFZTQ29kaXVtKSA9PT09PSR7TkN9IgoKICAgICAgICAgICAgZWNobyAtZSAiJHtCTFVFfUTDqW1hcnJhZ2UgZGUgWEFNUFAuLi4ke05DfSIKICAgICAgICAgICAgc3VkbyAvb3B0L2xhbXBwL2xhbXBwIHN0YXJ0ID4gL2Rldi9udWxsIDI+JjEKCiAgICAgICAgICAgIGVjaG8gLWUgIiR7QkxVRX1DaG9pc2lzc2V6IGxlIHByb2pldCDDoCBvdXZyaXIgOiR7TkN9IgogICAgICAgICAgICAjIE9uIHNlIHBsYWNlIGRhbnMgaHRkb2NzIGV0IG9uIGxpc3RlIHVuaXF1ZW1lbnQgbGVzIGRvc3NpZXJzIChwcm9qZXRzKQogICAgICAgICAgICBjZCAvb3B0L2xhbXBwL2h0ZG9jcy8KICAgICAgICAgICAgc2VsZWN0IFBST0pFVCBpbiAqLzsgZG8KICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgIGRvbmUKCiAgICAgICAgICAgIGlmIFsgLW4gIiRQUk9KRVQiIF07IHRoZW4KICAgICAgICAgICAgICAgIENIRU1JTl9QUk9KRVQ9Ii9vcHQvbGFtcHAvaHRkb2NzLyRQUk9KRVQiCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9T3V2ZXJ0dXJlIGRlICRQUk9KRVQgZGFucyBWU0NvZGl1bS4uLiR7TkN9IgogICAgICAgICAgICAgICAgZmxhdHBhayBydW4gY29tLnZzY29kaXVtLmNvZGl1bSAiJENIRU1JTl9QUk9KRVQiID4gL2Rldi9udWxsIDI+JjEgJgogICAgICAgICAgICAgICAgZWNobyAtZSAiJHtHUkVFTn1Qcm9qZXQgJFBST0pFVCBvdXZlcnQgYXZlYyBzdWNjw6hzICEke05DfSIKICAgICAgICAgICAgZWxzZQogICAgICAgICAgICAgICAgZWNobyAtZSAiJHtSRUR9QXVjdW4gcHJvamV0IHPDqWxlY3Rpb25uw6kuJHtOQ30iCiAgICAgICAgICAgIGZpCgogICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgIDs7CgogICAgICAgIDcpCiAgICAgICAgICAgIGlmICEgY29tbWFuZCAtdiBvbGxhbWEgJj4gL2Rldi9udWxsOyB0aGVuCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke1JFRH1PbGxhbWEgbidlc3QgcGFzIGluc3RhbGzDqSBzdXIgY2V0dGUgbWFjaGluZS4ke05DfSIKICAgICAgICAgICAgICAgIHJlYWQgLXAgIkFwcHVpZSBzdXIgRW50csOpZSBwb3VyIGNvbnRpbnVlci4uLiIKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGZpCiAgICAgICAgICAgIHJ1biBzdWRvIHN5c3RlbWN0bCBzdGFydCBvbGxhbWEKICAgICAgICAgICAgZWNobyAtZSAiJHtCTFVFfUNob2lzaXNzZXogbGUgbW9kw6hsZSDDoCBvdXZyaXIgOiR7TkN9IgogICAgICAgICAgICBzZWxlY3QgTU9ERUwgaW4gJChvbGxhbWEgbGlzdCB8IGF3ayAnTlI+MSB7cHJpbnQgJDF9JykgIlTDqWzDqWNoYXJnZXIgdW4gbm91dmVhdSBtb2TDqGxlIiAiSW1wb3J0ZXIgdW4gbW9kw6hsZSBsb2NhbCAoLmdndWYpIjsgZG8KICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgIGRvbmUKCiAgICAgICAgICAgIGlmIFsgIiR7TU9ERUw6LX0iID0gIlTDqWzDqWNoYXJnZXIgdW4gbm91dmVhdSBtb2TDqGxlIiBdOyB0aGVuCiAgICAgICAgICAgICAgICByZWFkIC1wICJOb20gZHUgbW9kw6hsZSAoZXg6IGxsYW1hMy4yLCBtaXN0cmFsKSA6ICIgTkVXX01PREVMCiAgICAgICAgICAgICAgICBbIC1uICIke05FV19NT0RFTDotfSIgXSAmJiBydW4gb2xsYW1hIHB1bGwgIiRORVdfTU9ERUwiCiAgICAgICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBmaQoKICAgICAgICAgICAgaWYgWyAiJHtNT0RFTDotfSIgPSAiSW1wb3J0ZXIgdW4gbW9kw6hsZSBsb2NhbCAoLmdndWYpIiBdOyB0aGVuCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9Q2hvaXNpc3NleiBsZSBmaWNoaWVyIC5nZ3VmIMOgIGltcG9ydGVyIDoke05DfSIKICAgICAgICAgICAgICAgIHNlbGVjdCBHR1VGIGluICQoZmluZCAiJEhPTUUvLmxtc3R1ZGlvL21vZGVscyIgIiRIT01FLy52YXIvYXBwL2FpLmxtc3R1ZGlvLmxtLXN0dWRpby8ubG1zdHVkaW8vbW9kZWxzIiAiJEhPTUUvVMOpbMOpY2hhcmdlbWVudHMiICIkSE9NRS9Eb3dubG9hZHMiIC1uYW1lICIqLmdndWYiICEgLW5hbWUgIiptbXByb2oqIiAyPi9kZXYvbnVsbCk7IGRvCiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgICAgIGRvbmUKCiAgICAgICAgICAgICAgICBpZiBbIC1uICIke0dHVUY6LX0iIF07IHRoZW4KICAgICAgICAgICAgICAgICAgICByZWFkIC1wICJOb20gw6AgZG9ubmVyIGRhbnMgT2xsYW1hIDogIiBOQU1FCiAgICAgICAgICAgICAgICAgICAgZWNobyAiRlJPTSBcIiRHR1VGXCIiID4gL3RtcC9Nb2RlbGZpbGUKICAgICAgICAgICAgICAgICAgICBydW4gb2xsYW1hIGNyZWF0ZSAiJHtOQU1FOi1tb24tbW9kZWxlfSIgLWYgL3RtcC9Nb2RlbGZpbGUKICAgICAgICAgICAgICAgICAgICBybSAtZiAvdG1wL01vZGVsZmlsZQogICAgICAgICAgICAgICAgZWxzZQogICAgICAgICAgICAgICAgICAgIGVjaG8gLWUgIiR7UkVEfUF1Y3VuIGZpY2hpZXIgLmdndWYgc8OpbGVjdGlvbm7DqSBvdSB0cm91dsOpLiR7TkN9IgogICAgICAgICAgICAgICAgZmkKICAgICAgICAgICAgICAgIHJlYWQgLXAgIkFwcHVpZSBzdXIgRW50csOpZSBwb3VyIGNvbnRpbnVlci4uLiIKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGZpCgogICAgICAgICAgICBpZiBbIC16ICIke01PREVMOi19IiBdOyB0aGVuCiAgICAgICAgICAgICAgICBlY2hvIC1lICIke1JFRH1BdWN1biBtb2TDqGxlIHRyb3V2w6kuJHtOQ30iCiAgICAgICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBmaQoKICAgICAgICAgICAgd2hpbGUgdHJ1ZTsgZG8KICAgICAgICAgICAgICAgIGVjaG8gLWUgIiR7WUVMTE9XfT09PT09IE9MTEFNQSA6ICRNT0RFTCA9PT09PSR7TkN9IgogICAgICAgICAgICAgICAgZWNobyAiMSkgTGFuY2VyIG5vcm1hbGVtZW50IChDTEkgT2xsYW1hKSIKICAgICAgICAgICAgICAgIGVjaG8gIjMpIExhbmNlciBhdmVjIFBpIgogICAgICAgICAgICAgICAgZWNobyAiMikgw4l0ZWluZHJlIE9MTEFNQSIKICAgICAgICAgICAgICAgIGVjaG8gInIpIFJldG91ciIKICAgICAgICAgICAgICAgIHJlYWQgLXAgIkNob2lzaXNzZXogdW5lIG9wdGlvbiA6ICIgY2hvaXhfbW9kZWxlCgogICAgICAgICAgICAgICAgY2FzZSAiJHtjaG9peF9tb2RlbGU6LX0iIGluCiAgICAgICAgICAgICAgICAgICAgMSkgcnVuIG9sbGFtYSBydW4gLS1oaWRldGhpbmtpbmcgIiRNT0RFTCIgOzsKICAgICAgICAgICAgICAgICAgICAyKSBydW4gc3VkbyBzeXN0ZW1jdGwgc3RvcCBvbGxhbWEgOyBicmVhayA7OwogICAgICAgICAgICAgICAgICAgIDMpCiAgICAgICAgICAgICAgICAgICAgICAgIHJ1biBvbGxhbWEgbGF1bmNoIHBpIC0tbW9kZWwgIiRNT0RFTCIgMj4vZGV2L251bGwgfHwgcnVuIHBpIC0tbW9kZWwgIiRNT0RFTCIKICAgICAgICAgICAgICAgICAgICAgICAgcmVhZCAtcCAiQXBwdWllIHN1ciBFbnRyw6llIHBvdXIgY29udGludWVyLi4uIgogICAgICAgICAgICAgICAgICAgICAgICA7OwogICAgICAgICAgICAgICAgICAgIHIpIGJyZWFrIDs7CiAgICAgICAgICAgICAgICAgICAgKikgZWNobyAtZSAiJHtSRUR9T3B0aW9uIGludmFsaWRlLiR7TkN9IiA7OwogICAgICAgICAgICAgICAgZXNhYwogICAgICAgICAgICBkb25lCiAgICAgICAgICAgIDs7CgogICAgICAgIDgpCiAgICAgICAgICAgIGVjaG8gLWUgIiR7WUVMTE9XfT09PT09IEFycsOqdCBkZSB0b3VzIGxlcyBzZXJ2aWNlcyA9PT09PSR7TkN9IgoKICAgICAgICAgICAgZWNobyAtZSAiJHtCTFVFfUFycsOqdCBkZSBYQU1QUC4uLiR7TkN9IgogICAgICAgICAgICBydW4gc3VkbyAvb3B0L2xhbXBwL2xhbXBwIHN0b3AgPiAvZGV2L251bGwgMj4mMSB8fCB0cnVlCgogICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9QXJyw6p0IGQnT2xsYW1hLi4uJHtOQ30iCiAgICAgICAgICAgIHJ1biBzdWRvIHN5c3RlbWN0bCBzdG9wIG9sbGFtYSAyPi9kZXYvbnVsbCB8fCB0cnVlCgogICAgICAgICAgICBlY2hvIC1lICIke0JMVUV9QXJyw6p0IGRlIExpYnZpcnQgKFZNKS4uLiR7TkN9IgogICAgICAgICAgICBydW4gc3VkbyBzeXN0ZW1jdGwgc3RvcCBsaWJ2aXJ0ZC5zZXJ2aWNlIGxpYnZpcnRkLnNvY2tldCBsaWJ2aXJ0ZC1yby5zb2NrZXQgbGlidmlydGQtYWRtaW4uc29ja2V0IDI+L2Rldi9udWxsIHx8IHRydWUKCiAgICAgICAgICAgIGVjaG8gLWUgIiR7R1JFRU59VG91cyBsZXMgc2VydmljZXMgc29udCBjb3Vww6lzLiBUdSBwZXV4IMOpdGVpbmRyZSB0b24gUEMgISR7TkN9IgogICAgICAgICAgICByZWFkIC1wICJBcHB1aWUgc3VyIEVudHLDqWUgcG91ciBjb250aW51ZXIuLi4iCiAgICAgICAgICAgIDs7CgogICAgICAgIHEpCiAgICAgICAgICAgIGVjaG8gLWUgIiR7WUVMTE9XfUV4aXQke05DfSIKICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgOzsKCiAgICAgICAgKikKICAgICAgICAgICAgZWNobyAtZSAiJHtSRUR9T3B0aW9uIGludmFsaWRlLCB2ZXVpbGxleiByw6llc3NheWVyICEke05DfSIKICAgICAgICAgICAgOzsKICAgIGVzYWMKZG9uZQo=">⬇ Télécharger le script complet <small>toolbox.sh</small></a>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>01</span> Ce que fait le script</h3>
+    <div class="blocks">
+      <div class="card">
+        <div class="ico">🔄</div><h3>Entretien du système</h3>
+        <ul class="feat one">
+          <li>Mises à jour <code>dnf</code> et Flatpak</li>
+          <li>Rapport : RAM, CPU, disque, IP</li>
+          <li>Nettoyage des paquets, du cache et des journaux</li>
+          <li>Vidage de la corbeille</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">💾</div><h3>Sauvegarde et VM</h3>
+        <ul class="feat one">
+          <li>Sauvegarde du dossier personnel avec <code>rsync</code></li>
+          <li>Vérification de la clé USB et de l'espace libre</li>
+          <li>Démarrage, arrêt et arrêt forcé des VM <code>libvirt</code></li>
+          <li>Arrêt des services libvirt après usage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🧪</div><h3>Développement et IA</h3>
+        <ul class="feat one">
+          <li>Démarrage de XAMPP et ouverture d'un projet dans VSCodium</li>
+          <li>Ollama : lancer, télécharger ou importer un modèle <code>.gguf</code></li>
+          <li>Lancement d'un modèle avec Pi</li>
+          <li>Option « tout arrêter » en fin de session</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>02</span> Ce que ce projet m'a appris</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">🧩</div><h3>Structurer un script</h3><p>Boucle de menu, <code>case</code> pour les choix, <code>select</code> pour lister les VM, les projets ou les modèles, fonction <code>run()</code> réutilisable.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Écrire un script sûr</h3><p>Un mode <code>--dry-run</code> qui affiche les commandes au lieu de les exécuter, pour tester le script sans aucun risque.</p></div>
+      <div class="card"><div class="ico">✅</div><h3>Vérifier avant d'agir</h3><p>Le script contrôle que la clé USB est branchée, qu'un outil est installé ou qu'un choix est valide avant de lancer une action.</p></div>
+      <div class="card"><div class="ico">⚙️</div><h3>Piloter les services</h3><p><code>systemctl</code>, <code>virsh</code>, <code>rsync</code>, <code>flatpak</code> : comprendre les outils d'administration en les utilisant chaque jour.</p></div>
+    </div>
+
+    <h3 class="subhead"><span>03</span> Pistes d'amélioration</h3>
+    <div class="next">
+      <span>📜 Journal des actions dans un fichier log</span>
+      <span>⚙️ Fichier de configuration (chemins, clé USB)</span>
+      <span>🐧 Compatibilité Debian / Ubuntu (apt)</span>
+      <span>⏰ Sauvegarde planifiée automatique</span>
+    </div>
+  </section>
+
+  <section id="projet-proxmox" hidden>
+    <div class="head">
+      <div>
+        <span class="num">04.3 / projets</span>
+        <h2>Projet <em>personnel</em> · Homelab Proxmox</h2>
+      </div>
+      <p>Une infrastructure complète construite de A à Z sur un ancien PC récupéré : virtualisation, routage, segmentation réseau et hébergement web.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>5</b><span>VM et conteneurs en service</span></div>
+      <div class="kpi"><b>3</b><span>réseaux isolés par VLAN</span></div>
+      <div class="kpi"><b>2</b><span>sites web hébergés en DMZ</span></div>
+      <div class="kpi"><b>15</b><span>étapes documentées</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="card">
+        <span class="status live">● En cours · projet personnel</span>
+        <h3 style="margin-top:18px">À propos du projet</h3>
+        <p style="margin:10px 0 14px">J'ai récupéré un ancien PC et je l'ai transformé en <strong>serveur de virtualisation</strong>. Il fait tourner un routeur-pare-feu, un réseau découpé en VLAN, une DMZ avec un serveur web et plusieurs services.</p>
+        <p style="margin:0 0 18px">Tout est construit et administré en grande partie <strong>en ligne de commande</strong>, et chaque étape est documentée dans un journal de bord.</p>
+        <div class="goal">
+          <b>🎯 But du projet</b>
+          <p>Apprendre l'administration systèmes et réseaux par la pratique, en construisant, en sécurisant et en documentant une vraie infrastructure, comme en entreprise.</p>
+        </div>
+        <div class="hosting"><span class="pulse"></span><div><b>En cours d'hébergement</b><small>Le site du projet sera bientôt en ligne sur mon serveur.</small></div></div>
+      </div>
+
+      <div class="card">
+        <h3>Fiche technique</h3>
+        <dl class="spec">
+          <dt>Processeur</dt><dd>Intel Core i7 (2e génération)</dd>
+          <dt>Mémoire</dt><dd>16 Go DDR4</dd>
+          <dt>Stockage</dt><dd>SSD 128 Go (services) · HDD 250 Go (clients, modèles)</dd>
+          <dt>Hyperviseur</dt><dd>Proxmox VE 9</dd>
+          <dt>Routeur</dt><dd>pfSense (VM)</dd>
+          <dt>Systèmes</dt><dd>Debian 13 (conteneurs LXC)</dd>
+          <dt>Accès distant</dt><dd>Tailscale · clés SSH</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>01</span> Architecture</h3>
+    <div class="card arch">
+      <svg viewBox="0 0 1000 560" role="img" aria-label="Schéma de l'architecture du homelab">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker>
+        </defs>
+
+        <!-- Internet / box / admin -->
+        <rect x="420" y="14" width="160" height="44" rx="22" class="s-node"/>
+        <text x="500" y="42" class="s-t s-b" text-anchor="middle">🌐 Internet</text>
+        <line x1="500" y1="58" x2="500" y2="86" class="s-link"/>
+        <rect x="410" y="86" width="180" height="48" rx="12" class="s-node"/>
+        <text x="500" y="108" class="s-t s-b" text-anchor="middle">Box opérateur</text>
+        <text x="500" y="125" class="s-t s-m" text-anchor="middle">réseau domestique</text>
+
+        <line x1="590" y1="110" x2="730" y2="110" class="s-link"/>
+        <rect x="730" y="86" width="220" height="48" rx="12" class="s-node"/>
+        <text x="840" y="108" class="s-t s-b" text-anchor="middle">💻 PC admin · Fedora</text>
+        <text x="840" y="125" class="s-t s-m" text-anchor="middle">SSH · interface web</text>
+        <path d="M840,134 C840,160 800,166 790,186" class="s-ts" marker-end="url(#arr)"/>
+        <text x="852" y="166" class="s-t s-ts-t">Tailscale</text>
+
+        <!-- Hôte Proxmox -->
+        <rect x="24" y="186" width="952" height="360" rx="20" class="s-host"/>
+        <text x="48" y="214" class="s-t s-host-t">PROXMOX VE</text>
+        <text x="152" y="214" class="s-t s-m">ancien PC · i7 2e gen · 16 Go</text>
+
+        <line x1="500" y1="134" x2="500" y2="236" class="s-link"/>
+        <rect x="508" y="160" width="44" height="20" rx="5" class="s-tag"/>
+        <text x="530" y="174" class="s-t s-tag-t" text-anchor="middle">WAN</text>
+
+        <!-- pfSense -->
+        <rect x="390" y="236" width="220" height="62" rx="14" class="s-fw"/>
+        <text x="500" y="263" class="s-t s-fw-t" text-anchor="middle">🛡️ pfSense</text>
+        <text x="500" y="284" class="s-t s-m" text-anchor="middle">routeur · pare-feu · DHCP</text>
+
+        <!-- Trunk -->
+        <line x1="500" y1="298" x2="500" y2="326" class="s-link"/>
+        <line x1="180" y1="326" x2="820" y2="326" class="s-link"/>
+        <line x1="180" y1="326" x2="180" y2="352" class="s-link"/>
+        <line x1="500" y1="326" x2="500" y2="352" class="s-link"/>
+        <line x1="820" y1="326" x2="820" y2="352" class="s-link"/>
+        <rect x="590" y="314" width="150" height="22" rx="6" class="s-tag"/>
+        <text x="665" y="329" class="s-t s-tag-t" text-anchor="middle">trunk VLAN · vmbr1</text>
+
+        <!-- LAN -->
+        <rect x="50" y="352" width="260" height="170" rx="16" class="s-lan"/>
+        <text x="72" y="380" class="s-t s-b">LAN</text>
+        <text x="288" y="380" class="s-t s-m" text-anchor="end">10.0.0.0/24</text>
+        <rect x="70" y="396" width="220" height="32" rx="9" class="s-svc"/><text x="86" y="417" class="s-t">📈 Uptime Kuma</text>
+        <rect x="70" y="436" width="220" height="32" rx="9" class="s-svc"/><text x="86" y="457" class="s-t">🛡️ AdGuard Home</text>
+        <rect x="70" y="476" width="220" height="32" rx="9" class="s-svc"/><text x="86" y="497" class="s-t">🖥️ debian-client</text>
+
+        <!-- DMZ -->
+        <rect x="370" y="352" width="260" height="170" rx="16" class="s-dmz"/>
+        <text x="392" y="380" class="s-t s-b">VLAN 20 · DMZ</text>
+        <text x="608" y="380" class="s-t s-m" text-anchor="end">10.0.20.0/24</text>
+        <rect x="390" y="396" width="220" height="32" rx="9" class="s-svc"/><text x="406" y="417" class="s-t">🌍 SRV-web · Nginx</text>
+        <rect x="390" y="436" width="220" height="32" rx="9" class="s-svc"/><text x="406" y="457" class="s-t">📄 2 sites hébergés</text>
+        <text x="500" y="500" class="s-t s-m" text-anchor="middle">zone exposée, isolée du reste</text>
+
+        <!-- VLAN 30 -->
+        <rect x="690" y="352" width="260" height="170" rx="16" class="s-v30"/>
+        <text x="712" y="380" class="s-t s-b">VLAN 30</text>
+        <text x="928" y="380" class="s-t s-m" text-anchor="end">10.0.30.0/24</text>
+        <text x="820" y="446" class="s-t s-m" text-anchor="middle">réservé aux</text>
+        <text x="820" y="466" class="s-t s-m" text-anchor="middle">prochaines évolutions</text>
+
+        <!-- Blocages -->
+        <circle cx="340" cy="437" r="14" class="s-block"/><text x="340" y="442" class="s-t s-block-t" text-anchor="middle">✕</text>
+        <circle cx="660" cy="437" r="14" class="s-block"/><text x="660" y="442" class="s-t s-block-t" text-anchor="middle">✕</text>
+      </svg>
+
+      <div class="rules">
+        <div><i class="no">✕</i><span><b>DMZ → LAN</b> bloqué</span></div>
+        <div><i class="no">✕</i><span><b>DMZ → VLAN 30</b> bloqué</span></div>
+        <div><i class="ok">✓</i><span><b>DMZ → Internet</b> autorisé</span></div>
+        <div><i class="ok">✓</i><span><b>LAN → SRV-web : 80</b> autorisé</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>02</span> Ce que j'ai mis en place</h3>
+    <div class="blocks">
+      <div class="card">
+        <div class="ico">⚙️</div><h3>Virtualisation</h3>
+        <ul class="feat one">
+          <li>Proxmox VE installé sur un ancien PC</li>
+          <li>Stockage réparti : SSD pour les services, HDD pour le reste</li>
+          <li>Modèle Debian 13 prêt à cloner</li>
+          <li>Conteneurs LXC administrés avec <code>pct</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🛡️</div><h3>Réseau et sécurité</h3>
+        <ul class="feat one">
+          <li>pfSense virtualisé (WAN / LAN)</li>
+          <li>VLAN 20 et 30 créés en CLI</li>
+          <li>DMZ isolée par règles de pare-feu</li>
+          <li>Accès distant chiffré via Tailscale</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🚀</div><h3>Services</h3>
+        <ul class="feat one">
+          <li>Serveur web Nginx hébergeant 2 sites</li>
+          <li>Supervision avec Uptime Kuma</li>
+          <li>DNS filtrant avec AdGuard Home</li>
+          <li>Déploiement par SSH, <code>scp</code> et <code>pct push</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span>03</span> Ce que ce projet m'a appris</h3>
+    <div class="learn">
+      <div class="card"><div class="ico">🧱</div><h3>Segmenter un réseau</h3><p>Un serveur exposé ne doit jamais pouvoir atteindre le réseau interne : c'est tout l'intérêt d'une DMZ.</p></div>
+      <div class="card"><div class="ico">🔥</div><h3>Penser pare-feu</h3><p>Tout est bloqué par défaut, la première règle qui correspond s'applique, les réponses repassent toutes seules.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>Dépanner avec méthode</h3><p>Démarrage en boucle sur l'ISO, conflit de routes avec Tailscale, alerte de clé SSH, surchauffe du matériel : chaque panne résolue étape par étape.</p></div>
+      <div class="card"><div class="ico">📝</div><h3>Documenter</h3><p>Journal de bord, procédures et schémas : tout est écrit pour pouvoir être refait.</p></div>
+    </div>
+
+    <h3 class="subhead"><span>04</span> Prochaines étapes</h3>
+    <div class="next">
+      <span>☁️ Publication via un tunnel Cloudflare</span>
+      <span>🎬 Serveur multimédia Jellyfin</span>
+      <span>🏢 Active Directory</span>
+      <span>💾 Sauvegardes automatiques</span>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>Portfolio • Valentin VENDEVILLE-PERLOT • ESGI / SKOLAE • Reims<br><span style="opacity:.75">Site réalisé avec l'aide de l'IA · version codée à la main (HTML, CSS, JavaScript) en cours</span></footer>
+
+<script>
+  // Navigation : « Mes certifications » remplace l'accueil, les autres liens ramènent à l'accueil
+  const home = document.getElementById('home');
+  const pages = ['ecole','entreprise','a-propos-de-moi','certifications','projets','projet-b1','projet-individuel','projet-proxmox'];
+  const navLinks = document.querySelectorAll('.links > li > a');
+  function route(){
+    const hash = location.hash || '#accueil';
+    const id = hash.slice(1);
+    const onPage = pages.includes(id);
+    home.hidden = onPage;
+    pages.forEach(p => document.getElementById(p).hidden = (p !== id));
+    const parent = id.startsWith('projet') ? '#projets' : (onPage ? hash : '#accueil');
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === parent));
+    if (onPage) window.scrollTo({top:0});
+    else { const t = document.querySelector(hash); if (t && !t.hidden) t.scrollIntoView(); else window.scrollTo({top:0}); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  const btn = document.getElementById('theme');
+  btn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    btn.textContent = dark ? '🌙' : '☀️';
+  });
+</script>
+</body>
+</html>
