@@ -306,7 +306,7 @@ section { padding: 72px 0; scroll-margin-top: 90px; }
 
 /* fil d'Ariane façon terminal : $ cd ~/projets/... */
 .breadcrumb { margin-bottom: 14px; font: 13px var(--font-code); color: var(--text-muted); }
-.breadcrumb::before { content: "$ cd "; }
+.breadcrumb::before { content: "$ cd " / ""; } /* décor : ignoré par les lecteurs d'écran */
 .breadcrumb a { color: var(--teal); }
 .breadcrumb a:hover { text-decoration: underline; }
 
@@ -450,6 +450,10 @@ section { padding: 72px 0; scroll-margin-top: 90px; }
 /* Certifications */
 .certification { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 22px 0; border-top: 1px solid var(--border); }
 .certification:last-child { border-bottom: 1px solid var(--border); }
+.cert-group { margin: 40px 0 4px; font-size: 18px; color: var(--teal); }
+.cert-group:first-of-type { margin-top: 0; }
+.status.planned { color: var(--text-muted); }
+.status.planned::before { background: none; border: 1.5px dashed var(--text-muted); }
 .certification .issuer { font-size: 14.5px; font-weight: 500; color: var(--teal); }
 .certification p { max-width: 68ch; font-size: 15px; color: var(--text-muted); }
 
