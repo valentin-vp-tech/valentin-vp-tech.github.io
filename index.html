@@ -78,21 +78,17 @@
     <div class="hero-terminal">
       <div class="terminal" aria-label="Présentation façon terminal">
         <div class="terminal-bar"><i></i><i></i><i></i><span>valentin@esgi: ~</span></div>
-<pre><span class="prompt">$</span> <span class="cmd">whoami</span>
-<span class="dim">valentin-vendeville-perlot</span>
+<pre><span class="prompt">$</span> <span class="cmd">systemctl status valentin</span>
+<span class="ok">●</span> <span class="cmd">valentin.service</span> <span class="dim">- profil IT polyvalent</span>
+<span class="dim">   Loaded:</span> ESGI Reims, Bachelor 1re année
+<span class="dim">   Active:</span> <span class="ok">active (running)</span> <span class="dim">depuis 2026</span>
+<span class="dim">   Profil:</span> rigoureux, curieux, autonome
+<span class="dim"> Objectif:</span> infra IT, puis cybersécurité
+<span class="dim">   Écoute:</span> stage et alternance 2027
 
-<span class="prompt">$</span> <span class="cmd">cat profil.txt</span>
-<span class="dim">formation  :</span> ESGI Reims (Skolae)
-<span class="dim">domaine    :</span> Systèmes &amp; réseaux
-<span class="dim">recherche  :</span> stage, puis alternance
-<span class="dim">ville      :</span> Reims, France
-
-<span class="prompt">$</span> <span class="cmd">ls homelab/</span>
-proxmox  pfsense  vlan  dmz
-nginx  tailscale  uptime-kuma
-
-<span class="prompt">$</span> <span class="cmd">ls en-apprentissage/</span>
-docker  php  c
+<span class="prompt">$</span> <span class="cmd">ping -c 1 recruteur</span>
+64 octets de vous : <span class="ok">réponse &lt; 24 h</span>
+<span class="dim">1 paquet transmis, 1 reçu, 0 % de perte</span>
 
 <span class="prompt">$</span> <span class="cursor"></span></pre>
       </div>
@@ -186,7 +182,7 @@ docker  php  c
         <p>Je vise la spécialisation <strong>Systèmes, Réseaux et Cloud Computing</strong> ou <strong>Cybersécurité</strong>, puis le bac +5 en alternance.</p>
         <div class="goal">
           <b>Mon objectif</b>
-          <p>Bachelor puis MSc en alternance, pour devenir administrateur réseaux, puis RSSI.</p>
+          <p>Bachelor puis MSc en alternance, pour travailler dans l'infrastructure IT (systèmes, réseaux, cloud), puis évoluer potentiellement vers la cybersécurité.</p>
         </div>
         <p><a class="link" href="#a-propos-de-moi">Voir les matières que j'étudie</a></p>
       </div>
@@ -270,7 +266,7 @@ docker  php  c
       <div class="card">
         <span class="offer-type">Alternance</span>
         <h3>À partir de septembre 2027</h3>
-        <p>Une alternance pour la suite de mon cursus à l'ESGI, avec l'objectif de poursuivre jusqu'au Mastère Réseaux &amp; Cybersécurité.</p>
+        <p>Une alternance pour la suite de mon cursus à l'ESGI, avec l'objectif de poursuivre jusqu'au Mastère Cloud &amp; Cybersécurité.</p>
       </div>
     </div>
 
@@ -316,7 +312,7 @@ docker  php  c
       <p>Après un bac général (spécialités SES et HGGSP), mon parcours a commencé loin de l'informatique : un semestre en éco-gestion à la fac, puis une année de césure pendant laquelle j'ai travaillé dans la restauration, le commerce et en intérim.</p>
       <p>Les PC et tout ce qui touche à l'informatique m'ont toujours passionné. J'ai donc choisi d'en faire mon métier, et j'apprends aujourd'hui toutes les bases de l'IT à l'ESGI.</p>
       <p>En dehors des cours, je pratique Docker, Linux, des scripts Bash pour optimiser mon poste (ma <a class="link" href="#projet-individuel">Toolbox</a>) et <a class="link" href="#projet-proxmox">Proxmox sur un serveur personnel</a>.</p>
-      <p>Curieux et méthodique, je veux devenir administrateur réseaux, puis RSSI. Le cloud m'intéresse aussi beaucoup. Je compte aller jusqu'au bac +5 pour me spécialiser en cybersécurité et en réseaux.</p>
+      <p>Curieux et méthodique, je veux travailler dans l'infrastructure IT (systèmes, réseaux, cloud), puis évoluer potentiellement vers la cybersécurité. Je compte aller jusqu'au bac +5 en alternance.</p>
 
       <h3>Ce que j'apprends en cours</h3>
       <p>Ma première année couvre les bases de l'informatique : les <strong>systèmes</strong> (Linux, Windows, virtualisation et gestion de parc), les <strong>réseaux et la cybersécurité</strong>, le <strong>développement</strong> (algorithmique, C, web, VBA), les <strong>données</strong> et l'<strong>IA</strong>, et le travail en équipe à travers le projet annuel.</p>
@@ -329,12 +325,12 @@ docker  php  c
 
       <div class="goal">
         <b>Mon objectif</b>
-        <p>Administrateur réseaux, puis RSSI.</p>
+        <p>Travailler dans l'infrastructure IT, puis évoluer potentiellement vers la cybersécurité.</p>
       </div>
 
       <h3>Ce qui m'intéresse</h3>
       <ul class="dash-list">
-        <li>Administration réseaux</li>
+        <li>Infrastructure IT : systèmes et réseaux</li>
         <li>Cloud</li>
         <li>Cybersécurité (jusqu'au bac +5)</li>
         <li><a class="link" href="#projet-proxmox">Mon serveur personnel sous Proxmox</a></li>
@@ -394,7 +390,7 @@ docker  php  c
     <div class="cv">
       <aside class="cv-side">
         <h3>Valentin Vendeville</h3>
-        <p class="cv-job">Administrateur systèmes et réseaux, en formation</p>
+        <p class="cv-job">Systèmes &amp; réseaux · DevOps / Cloud</p>
         <div class="cv-dates">
           <span>Stage : juin à août 2027</span>
           <span>Alternance : septembre 2027</span>
@@ -433,7 +429,7 @@ docker  php  c
 
       <div class="cv-main">
         <h4>Profil</h4>
-        <p>Étudiant en première année de Bachelor Informatique, je vise l'administration systèmes et réseaux puis la cybersécurité, que je pratique sur mon homelab (Proxmox, pfSense, Docker). Plus de 2 ans en relation client m'ont donné le sens du service (support utilisateurs). Objectif : Mastère Réseaux &amp; Cybersécurité en alternance.</p>
+        <p>Étudiant en première année de Bachelor Informatique, je me forme aux <strong>systèmes et réseaux</strong> et au <strong>DevOps / Cloud</strong> sur mon <strong>homelab</strong> (Proxmox, pfSense, Docker, Bash), avec la <strong>cybersécurité</strong> en ligne de mire. <strong>Plus de 2 ans</strong> en relation client m'ont donné le sens du service (<strong>support utilisateurs</strong>). Objectif : Mastère Cloud &amp; Cybersécurité en alternance.</p>
 
         <h4>Compétences techniques</h4>
         <dl class="cv-skills">
