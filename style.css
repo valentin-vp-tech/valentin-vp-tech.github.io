@@ -206,6 +206,7 @@ header { position: sticky; top: 14px; z-index: 10; padding: 0 20px; }
 .terminal .prompt { color: #0f8a80; font-weight: 500; }
 .terminal .cmd { color: #0b2422; font-weight: 500; }
 .terminal .dim { color: #7a9490; }
+.terminal .ok { color: #15803d; font-weight: 500; }
 .terminal .toolbox-menu { color: #9a5b06; }
 .terminal .toolbox-menu .prompt { color: #0f8a80; }
 
