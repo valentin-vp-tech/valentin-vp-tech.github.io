@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valentin Vendeville-Perlot · Portfolio réseau</title>
+<meta name="claude:search" content="Portfolio 3D d'un étudiant en informatique, présenté comme un réseau d'entreprise interactif. Une baie de serveurs au centre est reliée à un routeur, puis à deux switchs (VLAN 10 et VLAN 20), et par des câbles rouges et verts à huit postes de travail sous des systèmes différents (Windows, macOS, Fedora, Debian, Kali, Arch Linux, Ubuntu…) ; chaque poste ouvre une section : parcours, école, compétences, projets, certifications, recherche de stage, CV et contact. Scène claire en vue isométrique, paquets de données animés.">
+<meta name="description" content="Étudiant en première année de Bachelor Informatique à l'ESGI Reims. Recherche un stage (juin à août 2027) puis une alternance (septembre 2027) en systèmes, réseaux et cybersécurité.">
+<meta name="theme-color" content="#eef1f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e3262e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EVV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<!-- Three.js (moteur 3D) chargé depuis un CDN -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<noscript><style>
+  body { overflow: auto; }
+  #loader, .dots, .scroll-hint, .panel-head { display: none !important; }
+  .hero, #panel { position: static !important; width: auto !important; max-width: 760px; margin: 40px auto; transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  .panel-scroll { overflow: visible !important; }
+  .sheet[hidden] { display: block !important; }
+</style></noscript>
+</head>
+<body class="is-home">
+
+<!-- Scène 3D : le réseau -->
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="space-fallback" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="hover-label" aria-hidden="true"></div>
+
+<!-- Écran de chargement -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-orbit"><i></i></div>
+  <p>Connexion au réseau</p>
+</div>
+
+<!-- En-tête : logo + section courante -->
+<header class="topbar">
+  <a class="logo" href="#accueil" aria-label="Retour à l'accueil">VV</a>
+  <p class="counter" aria-live="polite"><span id="counter-num">00</span><span id="counter-label">Accueil</span></p>
+</header>
+
+<!-- Navigation : une pastille par poste -->
+<nav class="dots" aria-label="Postes du réseau">
+  <ol>
+    <li><a href="#accueil" data-main="accueil"><span>Accueil</span></a></li>
+    <li><a href="#a-propos-de-moi" data-main="a-propos-de-moi"><span>À propos</span></a></li>
+    <li><a href="#ecole" data-main="ecole"><span>ESGI</span></a></li>
+    <li><a href="#competences" data-main="competences"><span>Compétences</span></a></li>
+    <li><a href="#projets" data-main="projets"><span>Projets</span></a></li>
+    <li><a href="#certifications" data-main="certifications"><span>Certifications</span></a></li>
+    <li><a href="#entreprise" data-main="entreprise"><span>Recherche</span></a></li>
+    <li><a href="#cv" data-main="cv"><span>CV</span></a></li>
+    <li><a href="#contact" data-main="contact"><span>Contact</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <!-- ===================== ACCUEIL (la baie de serveurs) ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Reims, France · ESGI</p>
+    <h1 id="hero-title"><span class="first">Valentin</span><span class="last">Vendeville-Perlot</span></h1>
+    <p class="hero-intro">Étudiant en Bachelor Informatique à l'ESGI Reims. Je me forme aux systèmes et réseaux sur mon homelab, avec la cybersécurité en ligne de mire.</p>
+    <p class="hero-dispo"><i class="pulse"></i>Stage dès juin 2027 · Alternance en septembre 2027</p>
+    <div class="hero-buttons">
+      <a class="btn btn-main" href="#a-propos-de-moi">Explorer</a>
+      <a class="btn btn-outline" href="#cv">CV</a>
+    </div>
+    <p class="hero-tip">Cliquez sur un poste du réseau, ou faites défiler pour le parcourir.</p>
+  </section>
+
+  <p class="home-note">Version réseau conçue avec l'aide de l'IA · version faite main en cours</p>
+  <p class="scroll-hint" aria-hidden="true">Scroll</p>
+
+  <!-- ===================== PANNEAU DES POSTES ===================== -->
+  <aside id="panel" aria-label="Contenu du poste">
+    <div class="panel-head">
+      <span id="panel-code">PC-01</span>
+      <div class="panel-ctrl">
+        <button type="button" id="prev-btn" aria-label="Poste précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="next-btn" aria-label="Poste suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <a href="#accueil" aria-label="Retour à la vue d'ensemble"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      </div>
+    </div>
+
+    <div class="panel-scroll" id="panel-scroll">
+
+      <!-- ---------- À PROPOS ---------- -->
+      <article class="sheet" data-stop="a-propos-de-moi" hidden>
+        <p class="eyebrow">PC-01 · Fedora · VLAN 10 · 192.168.10.101</p>
+        <h2 tabindex="-1">À propos de moi</h2>
+        <p class="lead">J'ai 20 ans et j'apprends l'informatique en la pratiquant : un homelab chez moi, des scripts pour mon PC, et tout est documenté sur GitHub.</p>
+
+        <ul class="tldr">
+          <li><b>Formation</b> Bachelor Informatique, 1re année, ESGI Reims</li>
+          <li><b>Je cherche</b> un stage dès juin 2027, puis une alternance en septembre</li>
+          <li><b>Domaines</b> réseaux, cloud, DevOps ou helpdesk</li>
+          <li><b>Objectif</b> Mastère Réseaux &amp; Cybersécurité en alternance</li>
+        </ul>
+
+        <h3>Mon parcours</h3>
+        <ol class="timeline">
+          <li><b>2024</b><strong>Bac général, mention Bien</strong><p>Lycée Jean-Baptiste Colbert, Reims.</p></li>
+          <li><b>2024 – 2026</b><strong>Un détour utile</strong><p>Un semestre d'éco-gestion, puis une année de césure en restauration, commerce et intérim. J'y ai appris le contact client et le travail en équipe.</p></li>
+          <li class="current"><b>2026</b><strong>L'informatique, enfin</strong><p>Les PC me passionnent depuis toujours : j'en fais mon métier à l'ESGI.</p></li>
+        </ol>
+
+        <h3>Ce qui me motive</h3>
+        <div class="cards">
+          <div><strong>Infrastructure</strong><p>Faire tourner des systèmes et des réseaux qui tiennent.</p></div>
+          <div><strong>Cloud</strong><p>Virtualiser, héberger, automatiser.</p></div>
+          <div><strong>Cybersécurité</strong><p>La suite logique, jusqu'au bac +5.</p></div>
+        </div>
+
+        <h3>À côté</h3>
+        <ul class="chips"><li>Anglais B2</li><li>Permis B</li><li>Randonnée</li><li>Badminton</li></ul>
+
+        <div class="note">
+          <b>À propos de ce site</b>
+          <p>Cette version réseau du portfolio a été conçue avec l'aide de l'IA. Je développe en parallèle <strong>ma propre version, codée entièrement à la main</strong>.</p>
+        </div>
+      </article>
+
+      <!-- ---------- ESGI ---------- -->
+      <article class="sheet" data-stop="ecole" hidden>
+        <p class="eyebrow">PC-02 · Windows 11 · VLAN 10 · 192.168.10.102</p>
+        <h2 tabindex="-1">Mon école : l'ESGI Reims</h2>
+        <p class="lead">Une école d'informatique post-bac, avec des diplômes reconnus par l'État et toutes les formations ouvertes à l'alternance.</p>
+
+        <div class="numbers">
+          <div><b>Bac +3</b><span>Bachelor, puis bac +5 en MSc</span></div>
+          <div><b>RNCP</b><span>titres de niveau 6 et 7</span></div>
+          <div><b>6</b><span>spécialisations à Reims</span></div>
+          <div><b>100 %</b><span>des formations en alternance</span></div>
+        </div>
+
+        <h3>Mon chemin à l'ESGI</h3>
+        <ol class="timeline">
+          <li class="current"><b>2026 – 2027</b><strong>Bachelor 1</strong><p>Tronc commun : systèmes, réseaux, développement, données, IA.</p></li>
+          <li><b>2027 – 2028</b><strong>Bachelor 2, en alternance</strong><p>À partir de septembre 2027.</p></li>
+          <li><b>2028 – 2029</b><strong>Bachelor 3</strong><p>Spécialisation Systèmes, Réseaux et Cloud ou Cybersécurité.</p></li>
+          <li><b>2029 – 2031</b><strong>Mastère</strong><p>Réseaux &amp; Cybersécurité, en alternance.</p></li>
+        </ol>
+
+        <h3>Ce que j'apprends cette année</h3>
+        <div class="cards two">
+          <div><strong>Systèmes et réseaux</strong><p class="tags"><i>Linux</i><i>Windows</i><i>Réseaux</i><i>Virtualisation</i><i>Cybersécurité</i></p></div>
+          <div><strong>Développement</strong><p class="tags"><i>Algorithmique</i><i>C</i><i>HTML, CSS, PHP</i><i>JavaScript</i><i>VBA</i><i>Git</i></p></div>
+          <div><strong>Données et IA</strong><p class="tags"><i>Bases de données</i><i>SQL</i><i>IA</i><i>Prompt engineering</i></p></div>
+          <div><strong>Fondamentaux</strong><p class="tags"><i>Circuits logiques</i><i>Maths</i><i>Anglais</i><i>Projet en groupe</i></p></div>
+        </div>
+
+        <h3>Le campus en 4 points</h3>
+        <ul class="tldr">
+          <li><b>HackLab</b> pare-feu WatchGuard, Flipper Zero, serveurs avec 3 To de RAM</li>
+          <li><b>Centre-ville</b> deux sites, à 45 minutes de Paris en TGV</li>
+          <li><b>Équipement</b> 3 salles informatiques, amphi de 140 places</li>
+          <li><b>Entreprises</b> speed meetings, coaching et aide à la recherche d'alternance</li>
+        </ul>
+
+        <a class="link-out" href="https://esgi.fr/campus/reims" target="_blank" rel="noopener">Découvrir le campus sur esgi.fr ↗</a>
+      </article>
+
+      <!-- ---------- COMPÉTENCES ---------- -->
+      <article class="sheet" data-stop="competences" hidden>
+        <p class="eyebrow">PC-03 · Arch Linux · VLAN 10 · 192.168.10.103</p>
+        <h2 tabindex="-1">Compétences</h2>
+        <p class="lead">Ce que je sais faire aujourd'hui, appris en cours et surtout en pratiquant sur mon homelab.</p>
+
+        <div class="cards two">
+          <div><strong>Systèmes</strong><p class="tags"><i>Linux (Debian, Fedora)</i><i>Windows</i><i>SSH par clé</i><i>Dépannage PC</i></p></div>
+          <div><strong>Réseau</strong><p class="tags"><i>VLAN</i><i>Routage inter-VLAN</i><i>ip route</i><i>pfSense</i><i>Cisco PT</i></p></div>
+          <div><strong>Virtualisation</strong><p class="tags"><i>Proxmox</i><i>KVM / libvirt</i><i>Conteneurs LXC</i><i class="learning">Docker</i></p></div>
+          <div><strong>Code</strong><p class="tags"><i>Bash</i><i>HTML</i><i>CSS</i><i class="learning">PHP</i><i class="learning">C</i><i class="learning">VBA</i></p></div>
+        </div>
+        <p class="legend"><i class="learning">en pointillés</i> = en cours d'apprentissage</p>
+
+        <h3>Et aussi</h3>
+        <ul class="tldr">
+          <li><b>Supervision</b> Uptime Kuma, filtrage DNS avec AdGuard Home</li>
+          <li><b>Sécurité</b> Tailscale, IA en local : aucune donnée envoyée en ligne</li>
+          <li><b>Bases</b> adressage IPv4, masques et CIDR, circuits logiques</li>
+          <li><b>IA</b> usage responsable (AI Fluency), prompt engineering</li>
+        </ul>
+      </article>
+
+      <!-- ---------- PROJETS ---------- -->
+      <article class="sheet" data-stop="projets" hidden>
+        <p class="eyebrow">PC-04 · Debian 13 · VLAN 10 · 192.168.10.104</p>
+        <h2 tabindex="-1">Projets</h2>
+        <p class="lead">Trois projets en cours. Chacun tourne sur un serveur de la baie : cliquez dessus pour l'ouvrir.</p>
+        <div class="project-list">
+          <a class="project" href="#projet-proxmox" style="--c:#e8590c">
+            <span class="moon-tag">SRV-01 · Perso · depuis 2026</span><span class="status active">En cours</span>
+            <strong>Homelab Proxmox</strong>
+            <p>Une infrastructure complète sur un ancien PC : routeur, VLAN, DMZ, serveur web. Documentée sur GitHub.</p>
+            <small>Proxmox · pfSense · LXC · Tailscale</small>
+          </a>
+          <a class="project" href="#projet-individuel" style="--c:#16a34a">
+            <span class="moon-tag">SRV-02 · Perso · depuis 2026</span><span class="status active">En amélioration</span>
+            <strong>Toolbox Linux</strong>
+            <p>Un script Bash qui gère l'entretien de mon PC Fedora en tapant un chiffre.</p>
+            <small>Bash · dnf · rsync · libvirt</small>
+          </a>
+          <a class="project" href="#projet-b1" style="--c:#2563eb">
+            <span class="moon-tag">SRV-03 · ESGI · équipe de 4</span><span class="status active">En cours</span>
+            <strong>Mini Party Games</strong>
+            <p>Un jeu 3D multijoueur sous Godot. J'en fais les menus et le serveur dédié, hébergé sur mon homelab.</p>
+            <small>Godot · GDScript · réseau</small>
+          </a>
+        </div>
+      </article>
+
+      <!-- ---------- SRV-01 : HOMELAB ---------- -->
+      <article class="sheet wide" data-stop="projet-proxmox" hidden>
+        <p class="eyebrow">SRV-01 · <a href="#projets">Projets</a></p>
+        <h2 tabindex="-1">Homelab Proxmox</h2>
+        <p class="lead">J'ai transformé un ancien PC en vraie infrastructure d'entreprise, construite en ligne de commande et documentée étape par étape.</p>
+
+        <div class="numbers">
+          <div><b>5</b><span>VM et conteneurs</span></div>
+          <div><b>3</b><span>réseaux isolés par VLAN</span></div>
+          <div><b>2</b><span>sites web en DMZ</span></div>
+          <div><b>15</b><span>étapes documentées</span></div>
+        </div>
+
+        <h3>En bref</h3>
+        <ul class="tldr">
+          <li><b>Hyperviseur</b> Proxmox : postes Debian et Windows, serveur web</li>
+          <li><b>Réseau</b> segmenté avec pfSense, VLAN, DMZ et accès distant Tailscale</li>
+          <li><b>Services</b> en conteneurs LXC, supervisés avec Uptime Kuma</li>
+          <li><b>En cours</b> reverse proxy Nginx en HTTPS, load balancing</li>
+        </ul>
+
+        <h3>L'architecture</h3>
+        <p class="diagram-hint">Faites glisser le schéma pour le voir en entier.</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1000 560" role="img" aria-label="Schéma de l'architecture du homelab : Internet, box, pfSense, puis LAN, DMZ et VLAN 30 isolés">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrow-head"/></marker>
+            </defs>
+            <rect x="420" y="14" width="160" height="44" rx="22" class="box"/>
+            <text x="500" y="42" class="bold" text-anchor="middle">Internet</text>
+            <line x1="500" y1="58" x2="500" y2="86" class="wire"/>
+            <rect x="410" y="86" width="180" height="48" rx="12" class="box"/>
+            <text x="500" y="108" class="bold" text-anchor="middle">Box opérateur</text>
+            <text x="500" y="125" class="small" text-anchor="middle">réseau domestique</text>
+            <line x1="590" y1="110" x2="730" y2="110" class="wire"/>
+            <rect x="730" y="86" width="220" height="48" rx="12" class="box"/>
+            <text x="840" y="108" class="bold" text-anchor="middle">PC admin, Fedora</text>
+            <text x="840" y="125" class="small" text-anchor="middle">SSH, interface web</text>
+            <path d="M840,134 C840,160 800,166 790,186" class="vpn" marker-end="url(#arr)"/>
+            <text x="852" y="166" class="mono">Tailscale</text>
+            <rect x="24" y="186" width="952" height="360" rx="20" class="host"/>
+            <text x="48" y="214" class="host-name">Proxmox VE</text>
+            <text x="150" y="214" class="small">ancien PC, i7 2e gen, 16 Go</text>
+            <line x1="500" y1="134" x2="500" y2="236" class="wire"/>
+            <rect x="508" y="160" width="44" height="20" rx="5" class="label"/>
+            <text x="530" y="174" class="mono" text-anchor="middle">WAN</text>
+            <rect x="390" y="236" width="220" height="62" rx="14" class="firewall"/>
+            <text x="500" y="263" class="firewall-name" text-anchor="middle">pfSense</text>
+            <text x="500" y="284" class="firewall-text" text-anchor="middle">routeur, pare-feu, DHCP</text>
+            <line x1="500" y1="298" x2="500" y2="326" class="wire"/>
+            <line x1="180" y1="326" x2="820" y2="326" class="wire"/>
+            <line x1="180" y1="326" x2="180" y2="352" class="wire"/>
+            <line x1="500" y1="326" x2="500" y2="352" class="wire"/>
+            <line x1="820" y1="326" x2="820" y2="352" class="wire"/>
+            <rect x="590" y="314" width="150" height="22" rx="6" class="label"/>
+            <text x="665" y="329" class="mono" text-anchor="middle">trunk VLAN · vmbr1</text>
+            <rect x="50" y="352" width="260" height="170" rx="16" class="lan"/>
+            <text x="72" y="380" class="bold">LAN</text>
+            <text x="288" y="380" class="small" text-anchor="end">10.0.0.0/24</text>
+            <rect x="70" y="396" width="220" height="32" rx="9" class="service"/><text x="86" y="417">Uptime Kuma</text>
+            <rect x="70" y="436" width="220" height="32" rx="9" class="service"/><text x="86" y="457">AdGuard Home</text>
+            <rect x="70" y="476" width="220" height="32" rx="9" class="service"/><text x="86" y="497">debian-client</text>
+            <rect x="370" y="352" width="260" height="170" rx="16" class="dmz"/>
+            <text x="392" y="380" class="bold">VLAN 20 · DMZ</text>
+            <text x="608" y="380" class="small" text-anchor="end">10.0.20.0/24</text>
+            <rect x="390" y="396" width="220" height="32" rx="9" class="service"/><text x="406" y="417">SRV-web (Nginx)</text>
+            <rect x="390" y="436" width="220" height="32" rx="9" class="service"/><text x="406" y="457">2 sites hébergés</text>
+            <text x="500" y="500" class="small" text-anchor="middle">zone exposée, isolée du reste</text>
+            <rect x="690" y="352" width="260" height="170" rx="16" class="reserved"/>
+            <text x="712" y="380" class="bold">VLAN 30</text>
+            <text x="928" y="380" class="small" text-anchor="end">10.0.30.0/24</text>
+            <text x="820" y="446" class="small" text-anchor="middle">réservé aux</text>
+            <text x="820" y="466" class="small" text-anchor="middle">prochaines évolutions</text>
+            <circle cx="340" cy="437" r="14" class="blocked"/><text x="340" y="442" class="blocked-x" text-anchor="middle">✕</text>
+            <circle cx="660" cy="437" r="14" class="blocked"/><text x="660" y="442" class="blocked-x" text-anchor="middle">✕</text>
+          </svg>
+        </div>
+        <div class="rules">
+          <div><i class="deny">✕</i><span><b>DMZ → LAN</b> bloqué</span></div>
+          <div><i class="deny">✕</i><span><b>DMZ → VLAN 30</b> bloqué</span></div>
+          <div><i class="allow">✓</i><span><b>DMZ → Internet</b> autorisé</span></div>
+          <div><i class="allow">✓</i><span><b>LAN → SRV-web : 80</b> autorisé</span></div>
+        </div>
+
+        <h3>Ce que ça m'a appris</h3>
+        <div class="cards two">
+          <div><strong>Segmenter</strong><p>Un serveur exposé ne doit jamais atteindre le réseau interne : c'est le rôle de la DMZ.</p></div>
+          <div><strong>Penser pare-feu</strong><p>Tout est bloqué par défaut, puis on ouvre seulement le nécessaire.</p></div>
+          <div><strong>Dépanner</strong><p>Boucle de démarrage, conflit de routes Tailscale, surchauffe : chaque panne résolue avec méthode.</p></div>
+          <div><strong>Documenter</strong><p>Journal de bord et schémas : tout peut être refait.</p></div>
+        </div>
+
+        <h3>La machine</h3>
+        <dl class="facts">
+          <dt>Matériel</dt><dd>Intel Core i7 (2e gén.), 16 Go DDR4, SSD 128 Go + HDD 250 Go</dd>
+          <dt>Logiciels</dt><dd>Proxmox VE 9, pfSense, Debian 13 (LXC)</dd>
+          <dt>Accès</dt><dd>Tailscale, clés SSH</dd>
+        </dl>
+
+        <h3>Prochaines étapes</h3>
+        <ul class="chips"><li>Reverse proxy Nginx en HTTPS</li><li>Load balancing</li><li>Tunnel Cloudflare</li><li>Active Directory</li><li>Sauvegardes automatiques</li></ul>
+      </article>
+
+      <!-- ---------- SRV-02 : TOOLBOX ---------- -->
+      <article class="sheet wide" data-stop="projet-individuel" hidden>
+        <p class="eyebrow">SRV-02 · <a href="#projets">Projets</a></p>
+        <h2 tabindex="-1">Toolbox d'administration Linux</h2>
+        <p class="lead">Je tapais tous les jours les mêmes commandes. Alors je les ai regroupées dans un menu Bash : une tâche, un chiffre.</p>
+
+        <div class="numbers">
+          <div><b>8</b><span>modules</span></div>
+          <div><b>264</b><span>lignes de Bash</span></div>
+          <div><b>--dry-run</b><span>tester sans rien exécuter</span></div>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>valentin@fedora: ~ ./toolbox.sh</span></div>
+<pre>Menu :
+<span class="p">1)</span> Mise a jour du système :
+<span class="p">2)</span> Rapport système :
+<span class="p">3)</span> Nettoyage
+<span class="p">4)</span> Sauvegarde
+<span class="p">5)</span> VM
+<span class="p">6)</span> PHP/XAMP
+<span class="p">7)</span> OLLAMA
+<span class="p">8)</span> Tout arrêter (Fin de session)
+<span class="p">q)</span> Quitter
+Choisissez une option : <span class="cursor"></span></pre>
+          <a class="download" download="toolbox.sh" href="toolbox.sh"><span>↓ Télécharger le script</span><small>toolbox.sh</small></a>
+        </div>
+
+        <h3>Ce qu'il fait</h3>
+        <ul class="tldr">
+          <li><b>Entretien</b> mises à jour dnf / flatpak, rapport système, nettoyage</li>
+          <li><b>Sauvegarde</b> rsync sur clé USB, après vérification de la clé et de l'espace</li>
+          <li><b>Outils</b> gestion des VM libvirt, de XAMPP et d'Ollama</li>
+          <li><b>Sécurité</b> mode <code>--dry-run</code> : affiche les commandes sans les lancer</li>
+        </ul>
+
+        <h3>Ce que ça m'a appris</h3>
+        <div class="cards two">
+          <div><strong>Structurer un script</strong><p>Boucle de menu, <code>case</code>, <code>select</code> et une fonction <code>run()</code> réutilisable.</p></div>
+          <div><strong>Vérifier avant d'agir</strong><p>Clé branchée, outil installé, choix valide : le script contrôle avant de lancer.</p></div>
+        </div>
+
+        <h3>Prochaines étapes</h3>
+        <ul class="chips"><li>Compatible toutes distributions</li><li>Sauvegarde du PC vers Proxmox</li><li>Journal des actions</li><li>Fichier de configuration</li></ul>
+      </article>
+
+      <!-- ---------- SRV-03 : MINI PARTY GAMES ---------- -->
+      <article class="sheet wide" data-stop="projet-b1" hidden>
+        <p class="eyebrow">SRV-03 · <a href="#projets">Projets</a></p>
+        <h2 tabindex="-1">Mini Party Games</h2>
+        <p class="lead">Notre projet de fin d'année à l'ESGI : un jeu 3D multijoueur de mini-jeux, simple à prendre en main, pour jouer entre amis en ligne ou en local.</p>
+
+        <div class="numbers">
+          <div><b>4</b><span>dans l'équipe</span></div>
+          <div><b>3D</b><span>multijoueur</span></div>
+          <div><b>Godot</b><span>moteur libre</span></div>
+          <div><b>Mai</b><span>version finale</span></div>
+        </div>
+
+        <h3>Mon rôle : interface et réseau</h3>
+        <ul class="tldr">
+          <li><b>Menus</b> accueil (Jouer, Customisation, Options, Quitter) et options graphiques, son, touches</li>
+          <li><b>Serveur</b> dédié hébergé sur mon homelab Proxmox : salons et synchronisation des joueurs</li>
+          <li><b>Mobile</b> étude de l'export Android : affichage, performances, tactile</li>
+        </ul>
+
+        <h3>L'équipe</h3>
+        <div class="cards">
+          <div><strong>Julien</strong><p>Moteur : personnage 3D, physique, caméras.</p></div>
+          <div class="me"><strong>Valentin (moi)</strong><p>Interface et serveur réseau.</p></div>
+          <div><strong>Mathéo et Raphaël</strong><p>Cartes, personnages et compétences.</p></div>
+        </div>
+
+        <h3>Planning</h3>
+        <ol class="timeline">
+          <li class="current"><b>Fin décembre</b><strong>Bases du jeu</strong><p>Physique, style graphique, maquette du menu.</p></li>
+          <li><b>Fin février</b><strong>Prototype réseau</strong><p>Serveur, salons, premier mini-jeu.</p></li>
+          <li><b>Fin avril</b><strong>Contenu</strong><p>Cartes, compétences, nouveaux mini-jeux.</p></li>
+          <li><b>Fin mai</b><strong>Version finale</strong><p>Équilibrage, corrections, démo.</p></li>
+        </ol>
+      </article>
+
+      <!-- ---------- CERTIFICATIONS ---------- -->
+      <article class="sheet" data-stop="certifications" hidden>
+        <p class="eyebrow">PC-05 · Kali Linux · VLAN 20 · 192.168.20.101</p>
+        <h2 tabindex="-1">Certifications</h2>
+        <p class="lead">Ce que j'ai validé, et ce que je prépare pour aller vers la cybersécurité.</p>
+
+        <h3>Obtenues</h3>
+        <div class="certs">
+          <div class="cert"><div><strong>AI Fluency</strong><span>Anthropic · 2026</span></div><p class="status done">Obtenue</p><p>Utiliser l'IA de façon efficace et responsable. <a class="link" href="https://academy.claude.com/verify/410cde7a0af70763f6719d1c5e9f17fc" target="_blank" rel="noopener">Vérifier</a></p></div>
+          <div class="cert"><div><strong>Gemini Certification for Students (K12)</strong><span>Gemini Academy · 2026</span></div><p class="status done">Obtenue</p><p>Utiliser Gemini pour apprendre et travailler, de façon responsable. Score : 94. <a class="link" href="https://edu.exceedlms.com/student/award/z9Ut7R2A3h4r41ktFFM99pbF" target="_blank" rel="noopener">Vérifier</a></p></div>
+          <div class="cert"><div><strong>PIX</strong><span>Compétences numériques · 2022</span></div><p class="status done">Obtenue</p><p>Numérique et bureautique.</p></div>
+          <div class="cert"><div><strong>PSC1</strong><span>Secourisme · 2022</span></div><p class="status done">Obtenue</p><p>Gestes de premiers secours.</p></div>
+        </div>
+
+        <h3>En cours</h3>
+        <div class="certs">
+          <div class="cert"><div><strong>EBIOS Risk Manager</strong><span>ANSSI</span></div><p class="status active">En cours</p><p>Analyser et gérer les risques cyber (MOOC, 34 leçons).</p></div>
+        </div>
+
+        <h3>Prévues</h3>
+        <ul class="chips"><li>SecNumacadémie (ANSSI)</li><li>CCNA : Introduction aux réseaux</li><li>Linux Essentials (LPI)</li></ul>
+      </article>
+
+      <!-- ---------- RECHERCHE ---------- -->
+      <article class="sheet" data-stop="entreprise" hidden>
+        <p class="eyebrow">PC-06 · macOS · VLAN 20 · 192.168.20.102</p>
+        <h2 tabindex="-1">Je recherche une entreprise</h2>
+        <p class="lead">Un stage dès juin 2027, puis une alternance à partir de septembre, en systèmes et réseaux.</p>
+
+        <div class="available"><i class="pulse"></i><div><b>Disponible</b><small>Reims et alentours · permis B</small></div></div>
+
+        <div class="offers">
+          <div><span>Stage</span><strong>Juin à août 2027</strong><p>Réseaux, cloud, DevOps ou helpdesk, au sein d'une équipe IT.</p></div>
+          <div><span>Alternance</span><strong>Dès septembre 2027</strong><p>Jusqu'au Mastère Réseaux &amp; Cybersécurité.</p></div>
+        </div>
+
+        <h3>Pourquoi moi</h3>
+        <div class="cards two">
+          <div><strong>Je pratique déjà</strong><p>Un homelab complet, construit et documenté seul. <a class="link" href="#projet-proxmox">Voir</a></p></div>
+          <div><strong>J'automatise</strong><p>Un script Bash qui gère mon PC au quotidien. <a class="link" href="#projet-individuel">Voir</a></p></div>
+          <div><strong>J'ai le sens du service</strong><p>Plus de 2 ans au contact du public : 200+ usagers accueillis, 100+ signalements traités.</p></div>
+          <div><strong>J'apprends vite</strong><p>Autodidacte : AI Fluency et Gemini K12 obtenues, EBIOS RM en cours.</p></div>
+        </div>
+
+        <div class="banner">
+          <div><b>Une offre ou une question ?</b><p>Je réponds rapidement par e-mail ou téléphone.</p></div>
+          <a class="btn btn-main" href="#contact">Me contacter</a>
+        </div>
+      </article>
+
+      <!-- ---------- CV ---------- -->
+      <article class="sheet wide" data-stop="cv" hidden>
+        <p class="eyebrow">PC-07 · Linux Mint · VLAN 20 · 192.168.20.103</p>
+        <h2 tabindex="-1">Mon CV</h2>
+        <p class="lead">Stage puis alternance systèmes &amp; réseaux : juin et septembre 2027.</p>
+        <div class="row-buttons">
+          <a class="btn btn-main" download="CV_Valentin_Vendeville.pdf" href="CV_Valentin_Vendeville.pdf">↓ Télécharger le CV (PDF)</a>
+          <a class="btn btn-outline" href="#contact">Me contacter</a>
+        </div>
+
+        <div class="cv">
+          <div class="cv-side">
+            <strong class="cv-name">Valentin Vendeville</strong>
+            <p class="cv-job">Systèmes &amp; réseaux</p>
+            <p class="cv-date">Stage : juin 2027</p>
+            <p class="cv-date">Alternance : sept. 2027</p>
+
+            <h4>Contact</h4>
+            <dl>
+              <dt>Tél.</dt><dd>06 23 78 82 10</dd>
+              <dt>E-mail</dt><dd><a href="#contact">valentinvendevillepro51@gmail.com</a></dd>
+              <dt>GitHub</dt><dd><a href="https://github.com/valentin-vp-tech" target="_blank" rel="noopener">valentin-vp-tech</a></dd>
+              <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/valentin-vendeville-590802442" target="_blank" rel="noopener">valentin-vendeville</a></dd>
+              <dt>Infos</dt><dd>20 ans, permis B, Reims</dd>
+            </dl>
+
+            <h4>Formation</h4>
+            <ul>
+              <li><b>Bachelor Informatique</b><br>1re année, ESGI Reims, 2026 – 2027</li>
+              <li><b>Bac général, mention Bien</b><br>Lycée J.-B. Colbert, Reims, 2024</li>
+            </ul>
+
+            <h4>Certifications</h4>
+            <ul><li>AI Fluency, Anthropic · 2026</li><li>Gemini for Students (K12) · 2026</li><li>PIX · 2022</li><li>PSC1, secourisme · 2022</li></ul>
+
+            <h4>À côté</h4>
+            <ul><li>Anglais B2</li><li>Randonnée, badminton</li></ul>
+          </div>
+
+          <div class="cv-main">
+            <h4>Profil</h4>
+            <p>Étudiant en Bachelor Informatique à l'ESGI Reims, je cherche un stage en <strong>réseaux, cloud, DevOps ou helpdesk</strong> dès juin 2027, puis une alternance en septembre. En marge des cours, je me forme en autodidacte, notamment via mon <strong>homelab</strong>, et je documente tous mes projets.</p>
+
+            <h4>Projets</h4>
+            <div class="cv-entry">
+              <div class="cv-entry-head"><b><a href="#projet-proxmox">Homelab · Serveur Proxmox</a></b><span>depuis 2026</span></div>
+              <ul class="dash">
+                <li>Hyperviseur Proxmox : postes Debian et Windows, serveur web</li>
+                <li>Réseau segmenté : pfSense, VLAN, DMZ, accès distant Tailscale</li>
+                <li>Services en conteneurs LXC, supervisés avec Uptime Kuma</li>
+                <li>En cours : reverse proxy Nginx en HTTPS, load balancing</li>
+              </ul>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head"><b><a href="#projet-individuel">Toolbox d'administration Linux</a></b><span>depuis 2026</span></div>
+              <ul class="dash">
+                <li>Mises à jour dnf / flatpak, rapport système, sauvegarde rsync</li>
+                <li>Gestion des VM libvirt, XAMPP, Ollama ; mode <code>--dry-run</code></li>
+              </ul>
+            </div>
+
+            <h4>Expériences</h4>
+            <div class="cv-entry">
+              <div class="cv-entry-head"><b>Collectivité territoriale</b><span>depuis 2024</span></div>
+              <ul class="dash"><li>Vacataire, service cimetière · accueil de 200+ usagers, 100+ signalements</li></ul>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head"><b>Jobs étudiants</b><span>2025 – 2026</span></div>
+              <ul class="dash"><li>231 East (Reims), McDonald's, Gifi, vendanges · 250 couverts le midi</li></ul>
+            </div>
+
+            <h4>Savoir-faire</h4>
+            <dl class="cv-skills">
+              <dt>Systèmes</dt><dd>Linux (Debian, Fedora), Windows, SSH par clé, dépannage PC</dd>
+              <dt>Réseau</dt><dd>VLAN, routage inter-VLAN, ip route, pfSense, Cisco PT</dd>
+              <dt>Virtualisation</dt><dd>Proxmox, KVM / libvirt, conteneurs LXC, Docker</dd>
+              <dt>Code</dt><dd>Bash, HTML, CSS, PHP, C, VBA</dd>
+            </dl>
+
+            <h4>Objectif</h4>
+            <p>Mastère Réseaux &amp; Cybersécurité en alternance.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- CONTACT ---------- -->
+      <article class="sheet" data-stop="contact" hidden>
+        <p class="eyebrow">PC-08 · Ubuntu · VLAN 20 · 192.168.20.104</p>
+        <h2 tabindex="-1">Me contacter</h2>
+        <p class="lead">Une offre de stage ou d'alternance ? Écrivez-moi, je réponds rapidement.</p>
+
+        <div class="contact-list">
+          <div class="contact-option mail">
+            <a class="contact-main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=valentinvendevillepro51@gmail.com&amp;su=Stage%20%2F%20alternance" target="_blank" rel="noopener">
+              <span class="ico">@</span><span><b>E-mail</b><small>valentinvendevillepro51@gmail.com</small></span>
+            </a>
+            <button class="copy" id="copy-email" type="button"><span id="copy-label">Copier</span></button>
+          </div>
+          <a class="contact-option" href="https://www.linkedin.com/in/valentin-vendeville-590802442" target="_blank" rel="noopener">
+            <span class="ico">in</span><span><b>LinkedIn</b><small>linkedin.com/in/valentin-vendeville</small></span>
+          </a>
+          <a class="contact-option" href="https://github.com/valentin-vp-tech" target="_blank" rel="noopener">
+            <span class="ico">gh</span><span><b>GitHub</b><small>github.com/valentin-vp-tech</small></span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
