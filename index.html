@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valentin Vendeville-Perlot · Systèmes, réseaux, Help Desk & IA</title>
+<meta name="description" content="Étudiant en Bachelor Informatique à l'ESGI Reims, orienté administration systèmes et réseaux, support Help Desk et IA appliquée. Recherche un stage (juin à août 2027) puis une alternance (septembre 2027).">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cc0000'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EVV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="ambient" aria-hidden="true">
+  <span class="blob b1" data-depth="0.12"></span>
+  <span class="blob b2" data-depth="-0.08"></span>
+  <span class="blob b3" data-depth="0.18"></span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#accueil" aria-label="Accueil, Valentin Vendeville-Perlot">valentin<span>·</span>vp</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#a-propos">À propos de moi</a></li>
+      <li><a class="btn btn-dark" href="#recherche">Recherche d'alternance et de stage</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+
+<!-- ============ ACCUEIL ============ -->
+<section id="accueil" class="hero" aria-labelledby="hero-title">
+  <canvas id="core" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="eyebrow mono">Systèmes &amp; réseaux · Help Desk · IA appliquée — Reims</p>
+    <h1 id="hero-title">L’infra qui tient.<br>Le <span class="red">support</span> qui répond.</h1>
+    <p class="lead">Valentin Vendeville-Perlot, étudiant en Bachelor Informatique à l'ESGI Reims. J'administre ma propre infrastructure sur un homelab, j'ai le sens du service acquis au contact du public, et une pratique concrète de l'IA.</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span> Stage dès juin 2027 · Alternance en septembre 2027</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#projets">Voir les projets</a>
+      <a class="btn btn-ghost" href="CV_Valentin_Vendeville.pdf" download>Télécharger le CV (PDF)</a>
+    </div>
+  </div>
+  <p class="scroll-hint mono" aria-hidden="true">Défiler · projets, parcours, compétences</p>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section id="projets" class="section" aria-labelledby="projets-title">
+  <div class="marquee" aria-label="Mots-clés : Git, Réseaux, Cybersécurité, Dev, ESGI">
+    <div class="mq-row"><ul class="mq-track"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul><ul class="mq-track" aria-hidden="true"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul></div>
+    <div class="mq-row mq-reverse" aria-hidden="true"><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul></div>
+  </div>
+
+  <header class="sec-head wrap">
+    <div class="sec-main">
+      <p class="eyebrow mono"><span class="red">01</span> Projets</p>
+      <h2 id="projets-title">Des projets qui tournent,<br>pas des maquettes.</h2>
+      <p class="lead">Chaque projet part d'un besoin réel. Pour chacun : le problème, la solution technique, le côté administration et sécurité et, quand c'est pertinent, ce que l'IA apporte.</p>
+    </div>
+    <nav class="sec-index" aria-label="Sommaire des projets">
+      <ol>
+        <li><a href="#projet-homelab"><span class="mono">01</span> Homelab Proxmox</a></li>
+        <li><a href="#projet-toolbox"><span class="mono">02</span> Toolbox Linux</a></li>
+        <li><a href="#projet-chatbot"><span class="mono">03</span> Chatbot IA</a></li>
+        <li><a href="#projet-games"><span class="mono">04</span> Mini Party Games</a></li>
+        <li><a href="#projet-lyncee"><span class="mono">05</span> Lyncée</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- Projet phare : homelab -->
+  <details class="pcard" id="projet-homelab" open>
+    <summary>
+      <span class="pcard-num mono">01</span>
+      <span class="pcard-meta mono">SRV-01 · Projet phare · Perso · depuis 2026</span>
+      <h3 id="homelab-title">Homelab Proxmox</h3>
+      <span class="pcard-sum">Une infrastructure d'entreprise sur un ancien PC : pare-feu, VLAN, DMZ, serveur web.</span>
+      <span class="badge">En cours</span>
+      <span class="pcard-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pcard-body">
+    <div class="wrap">
+      <p class="stack mono">Proxmox VE · pfSense · VLAN · LXC · Nginx · Tailscale · Uptime Kuma</p>
+      <dl class="fiche">
+        <div><dt>Problème</dt><dd>Apprendre l'infrastructure d'entreprise (réseau segmenté, pare-feu, virtualisation) sans budget ni datacenter.</dd></div>
+        <div><dt>Solution</dt><dd>Un ancien PC transformé en hyperviseur Proxmox : pfSense en routeur et pare-feu, 3 réseaux isolés par VLAN, une DMZ avec un serveur web Nginx, des services en conteneurs LXC et un accès distant par Tailscale.</dd></div>
+        <div><dt>Administration &amp; sécurité</dt><dd>Un conteneur Debian 13 préparé une fois, converti en modèle puis cloné pour chaque nouveau service. Supervision avec Uptime Kuma, accès par clés SSH, et 15 étapes documentées pour pouvoir tout reconstruire.</dd></div>
+        <div><dt>Apport de l'IA</dt><dd>Un agent IA en ligne de commande (Claude Code) administre le serveur par SSH : il propose chaque commande, je la valide avant qu'elle s'exécute.</dd></div>
+      </dl>
+    </div>
+
+  <div class="story">
+    <div class="story-stage" aria-hidden="true"><canvas id="board"></canvas></div>
+    <ol class="story-steps">
+      <li class="step" data-node="0"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">01</span> Entrée</p>
+        <h3>Internet &amp; box opérateur</h3>
+        <p>Le trafic arrive par la box, sur le réseau domestique. Rien n'entre plus loin sans passer par le pare-feu.</p>
+      </div></li>
+      <li class="step" data-node="1"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">02</span> Hyperviseur</p>
+        <h3>Proxmox VE</h3>
+        <p>Un ancien PC (i7 2<sup>e</sup> gen, 16 Go) devenu hyperviseur : postes Debian et Windows, serveur web, conteneurs LXC. Pont <span class="mono">vmbr1</span> en trunk VLAN.</p>
+      </div></li>
+      <li class="step" data-node="2"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">03</span> Routage &amp; filtrage</p>
+        <h3>pfSense : routeur, pare-feu, DHCP</h3>
+        <p>Point de passage obligé entre le WAN et chaque réseau interne. Tout est bloqué par défaut, puis on ouvre seulement le nécessaire.</p>
+      </div></li>
+      <li class="step" data-node="3"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">04</span> LAN · 10.0.0.0/24</p>
+        <h3>Services internes</h3>
+        <p>Uptime Kuma pour la supervision, AdGuard Home pour le filtrage DNS, et un poste <span class="mono">debian-client</span>.</p>
+      </div></li>
+      <li class="step" data-node="4"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">05</span> VLAN 20 · DMZ · 10.0.20.0/24</p>
+        <h3>SRV-web (Nginx), 2 sites hébergés</h3>
+        <p>Zone exposée, isolée du reste. Un serveur exposé ne doit jamais atteindre le réseau interne : c'est le rôle de la DMZ.</p>
+      </div></li>
+      <li class="step" data-node="5"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">06</span> VLAN 30 · 10.0.30.0/24</p>
+        <h3>Réservé aux prochaines évolutions</h3>
+        <p>Reverse proxy Nginx en HTTPS, load balancing, tunnel Cloudflare, Active Directory, sauvegardes automatiques.</p>
+      </div></li>
+      <li class="step" data-node="6"><div class="step-card glass">
+        <p class="mono step-k"><span class="red">07</span> Administration</p>
+        <h3>PC admin Fedora, via Tailscale</h3>
+        <p>SSH par clé et interface web, à distance grâce à Tailscale. Aucun port d'administration ouvert sur Internet.</p>
+      </div></li>
+    </ol>
+  </div>
+
+
+    <div class="wrap">
+      <ul class="bignums" aria-label="Le homelab en chiffres">
+        <li><b>5</b><span>VM et conteneurs</span></li>
+        <li><b>3</b><span>réseaux isolés par VLAN</span></li>
+        <li><b>2</b><span>sites web en DMZ</span></li>
+        <li><b>15</b><span>étapes documentées</span></li>
+      </ul>
+
+      <div class="split">
+        <div class="split-aside">
+          <p class="eyebrow mono">Sous le capot</p>
+          <p class="h-lg">Construit seul,<br>documenté pour<br>être refait.</p>
+<!-- ===== CLÉ 01 : modifier ici le titre (usb-title + h4), le nom de volume, le texte et les preuves ===== -->
+<div class="env-slot">
+          <button class="usb" type="button" aria-haspopup="dialog" style="--c: #cc0000">
+            <span class="usb-scene" aria-hidden="true"><span class="usb-stick"><span class="usb-plug"></span><span class="usb-body"><span class="usb-tag">01</span></span></span><span class="usb-port"><span class="usb-led"></span></span></span>
+            <span class="usb-vol mono">/media/valentin/PRATIQUE<span class="usb-status">non montée</span></span>
+            <span class="usb-title">Je pratique déjà</span>
+          </button>
+<p class="env-hint mono" aria-hidden="true">Cliquer pour brancher la clé</p>
+          <div class="letter-src">
+            <p class="mono eyebrow">/media/valentin/PRATIQUE</p>
+            <h4>Je pratique déjà</h4>
+            <p class="part-h mono">lisez-moi.txt</p>
+            <p>Je n'ai pas attendu un stage pour toucher à l'infrastructure : j'ai monté chez moi un vrai petit réseau d'entreprise, et je le fais vivre au quotidien.</p>
+            <p class="part-h mono">preuves/</p>
+            <ul><li>Un hyperviseur Proxmox avec 5 VM et conteneurs</li><li>pfSense, 3 VLAN et une DMZ isolée du réseau interne</li><li>15 étapes documentées pour pouvoir tout reconstruire</li></ul>
+            <p><a class="more" href="#projet-homelab">Voir le homelab</a></p>
+            <p class="part-end mono">$ sync &amp;&amp; umount /media/valentin/PRATIQUE</p>
+          </div>
+</div>
+<!-- ===== fin clé 01 ===== -->
+
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>En bref</summary>
+            <ul class="plain">
+              <li><b>Hyperviseur</b> Proxmox : postes Debian et Windows, serveur web</li>
+              <li><b>Réseau</b> segmenté avec pfSense, VLAN, DMZ et accès distant Tailscale</li>
+              <li><b>Services</b> en conteneurs LXC, supervisés avec Uptime Kuma, DNS filtrant avec AdGuard Home</li>
+              <li><b>En cours</b> reverse proxy Nginx en HTTPS, load balancing</li>
+            </ul>
+          </details>
+          <details>
+            <summary>La machine</summary>
+            <ul class="plain">
+              <li><b>Matériel</b> Intel Core i7 (2<sup>e</sup> gén.), 16 Go DDR4, SSD 128 Go + HDD 250 Go</li>
+              <li><b>Logiciels</b> Proxmox VE 9, pfSense, Debian 13 (LXC)</li>
+              <li><b>Accès</b> Tailscale, clés SSH</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Ce que ça m'a appris</summary>
+            <ul class="plain">
+              <li><b>Segmenter</b> Un serveur exposé ne doit jamais atteindre le réseau interne : c'est le rôle de la DMZ.</li>
+              <li><b>Penser pare-feu</b> Tout est bloqué par défaut, puis on ouvre seulement le nécessaire.</li>
+              <li><b>Dépanner</b> Boucle de démarrage, conflit de routes Tailscale, surchauffe : chaque panne résolue avec méthode.</li>
+              <li><b>Documenter</b> Journal de bord et schémas : tout peut être refait.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Prochaines étapes</summary>
+            <p class="inline-list">Reverse proxy Nginx en HTTPS · Load balancing · Tunnel Cloudflare · Active Directory · Sauvegardes automatiques</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="fw-head" id="pare-feu">
+        <p class="eyebrow mono">Démo interactive</p>
+        <h3 class="h-lg">Envoyez un paquet à travers le pare-feu du homelab.</h3>
+        <p class="lead">Choisissez une source, une destination et un port : le paquet passe par pfSense, qui applique les règles du homelab. Ce qui n'est pas explicitement autorisé est refusé.</p>
+      </div>
+    <div class="fw">
+      <form class="fw-controls glass" id="fw-form">
+        <fieldset>
+          <legend class="mono">Source</legend>
+          <label><input type="radio" name="src" value="internet"> Internet</label>
+          <label><input type="radio" name="src" value="lan" checked> LAN</label>
+          <label><input type="radio" name="src" value="dmz"> DMZ</label>
+        </fieldset>
+        <fieldset>
+          <legend class="mono">Destination</legend>
+          <label><input type="radio" name="dst" value="internet"> Internet</label>
+          <label><input type="radio" name="dst" value="lan"> LAN</label>
+          <label><input type="radio" name="dst" value="dmz" checked> DMZ · SRV-web</label>
+          <label><input type="radio" name="dst" value="vlan30"> VLAN 30</label>
+        </fieldset>
+        <fieldset>
+          <legend class="mono">Port</legend>
+          <label><input type="radio" name="port" value="80" checked> 80 · HTTP</label>
+          <label><input type="radio" name="port" value="443"> 443 · HTTPS</label>
+          <label><input type="radio" name="port" value="22"> 22 · SSH</label>
+        </fieldset>
+        <button class="btn btn-red" type="submit">Envoyer le paquet</button>
+        <p class="fw-verdict" id="fw-verdict" role="status" aria-live="polite">Prêt. Choisissez un flux puis envoyez le paquet.</p>
+      </form>
+
+      <div class="fw-stage" aria-hidden="true">
+        <div class="fw-plane" id="fw-plane">
+          <div class="zone" data-zone="internet" style="--x:14%;--y:16%"><span class="mono">WAN</span><b>Internet</b></div>
+          <div class="zone zone-core" data-zone="pfsense" style="--x:50%;--y:50%"><span class="mono">routeur · pare-feu</span><b>pfSense</b></div>
+          <div class="zone" data-zone="lan" style="--x:86%;--y:20%"><span class="mono">10.0.0.0/24</span><b>LAN</b></div>
+          <div class="zone" data-zone="dmz" style="--x:80%;--y:84%"><span class="mono">VLAN 20 · 10.0.20.0/24</span><b>DMZ · SRV-web</b></div>
+          <div class="zone" data-zone="vlan30" style="--x:20%;--y:84%"><span class="mono">10.0.30.0/24</span><b>VLAN 30</b></div>
+          <div class="packet" id="fw-packet"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-line">
+      <p class="mono eyebrow">Règles de mon homelab</p>
+      <ul class="rules">
+        <li><span class="mono">DMZ → LAN</span><span class="deny">✕ bloqué</span></li>
+        <li><span class="mono">DMZ → VLAN 30</span><span class="deny">✕ bloqué</span></li>
+        <li><span class="mono">DMZ → Internet</span><span class="allow">✓ autorisé</span></li>
+        <li><span class="mono">LAN → SRV-web : 80</span><span class="allow">✓ autorisé</span></li>
+        <li><span class="mono">Tout le reste</span><span class="deny">✕ refus par défaut</span></li>
+      </ul>
+      <p class="note">Simulation simplifiée : elle reprend uniquement les règles présentées ici.</p>
+    </div>
+
+    </div>
+  </div>
+  </details>
+
+  <details class="pcard" id="projet-toolbox">
+    <summary>
+      <span class="pcard-num mono">02</span>
+      <span class="pcard-meta mono">SRV-02 · Perso · depuis 2026</span>
+      <h3>Toolbox d'administration Linux</h3>
+      <span class="pcard-sum">Un menu Bash qui automatise l'entretien de mon poste Fedora.</span>
+      <span class="badge">En amélioration</span>
+      <span class="pcard-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pcard-body">
+      <div class="wrap proj">
+      <div class="proj-text">
+        <p class="stack mono">Bash · dnf · flatpak · rsync · libvirt · Ollama</p>
+        <dl class="fiche compact">
+          <div><dt>Problème</dt><dd>Les mêmes commandes d'entretien tapées chaque jour sur mon poste Fedora : mises à jour, nettoyage, sauvegardes, VM.</dd></div>
+          <div><dt>Solution</dt><dd>Un menu Bash de 8 modules (264 lignes) : une tâche, un chiffre. Mises à jour dnf / flatpak, rapport système, sauvegarde rsync sur clé USB, VM libvirt, XAMPP.</dd></div>
+          <div><dt>Administration &amp; sécurité</dt><dd>Vérifier avant d'agir : clé branchée, espace disponible, outil installé. Un mode <span class="mono">--dry-run</span> affiche les commandes sans les lancer, et une fonction <span class="mono">run()</span> centralise l'exécution.</dd></div>
+          <div><dt>Apport de l'IA</dt><dd>Le menu démarre et arrête Ollama, pour faire tourner des modèles d'IA en local : aucune donnée envoyée en ligne.</dd></div>
+        </dl>
+        <p class="links"><a class="more" href="toolbox.sh" download>Télécharger le script toolbox.sh</a></p>
+        <div class="accordion">
+          <details>
+            <summary>Prochaines étapes</summary>
+            <p class="inline-list">Compatible toutes distributions · Sauvegarde du PC vers Proxmox · Journal des actions · Fichier de configuration</p>
+          </details>
+        </div>
+      </div>
+      <div class="proj-visual">
+        <pre class="term tilt" data-tilt aria-label="Aperçu du menu de toolbox.sh"><span class="prompt">valentin@fedora:~$</span> ./toolbox.sh
+Menu :
+1) Mise a jour du système :
+2) Rapport système :
+3) Nettoyage
+4) Sauvegarde
+5) VM
+6) PHP/XAMP
+7) OLLAMA
+8) Tout arrêter (Fin de session)
+q) Quitter
+Choisissez une option : <span class="cursor">_</span></pre>
+<!-- ===== CLÉ 03 : modifier ici le titre (usb-title + h4), le nom de volume, le texte et les preuves ===== -->
+<div class="env-slot">
+          <button class="usb" type="button" aria-haspopup="dialog" style="--c: #cc0000">
+            <span class="usb-scene" aria-hidden="true"><span class="usb-stick"><span class="usb-plug"></span><span class="usb-body"><span class="usb-tag">03</span></span></span><span class="usb-port"><span class="usb-led"></span></span></span>
+            <span class="usb-vol mono">/media/valentin/SCRIPTS<span class="usb-status">non montée</span></span>
+            <span class="usb-title">J'automatise</span>
+          </button>
+<p class="env-hint mono" aria-hidden="true">Cliquer pour brancher la clé</p>
+          <div class="letter-src">
+            <p class="mono eyebrow">/media/valentin/SCRIPTS</p>
+            <h4>J'automatise</h4>
+            <p class="part-h mono">lisez-moi.txt</p>
+            <p>Quand une tâche revient trois fois, j'en fais un script. Moins d'erreurs, et plus de temps pour ce qui compte vraiment.</p>
+            <p class="part-h mono">preuves/</p>
+            <ul><li>Une toolbox Bash de 8 modules (264 lignes)</li><li>Des vérifications avant chaque action : clé USB, espace disque, outil installé</li><li>Un mode <span class="mono">--dry-run</span> pour tester sans rien exécuter</li></ul>
+            <p><a class="more" href="#projet-toolbox">Voir la toolbox</a></p>
+            <p class="part-end mono">$ sync &amp;&amp; umount /media/valentin/SCRIPTS</p>
+          </div>
+</div>
+<!-- ===== fin clé 03 ===== -->
+
+      </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="pcard" id="projet-chatbot">
+    <summary>
+      <span class="pcard-num mono">03</span>
+      <span class="pcard-meta mono">CORE · Perso · depuis 2026</span>
+      <h3>Chatbot IA</h3>
+      <span class="pcard-sum">Un assistant branché sur l'API Claude, sans clé exposée.</span>
+      <span class="badge badge-on">En ligne</span>
+      <span class="pcard-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pcard-body">
+      <div class="wrap proj">
+      <div class="proj-text">
+        <p class="stack mono">JavaScript · API Claude · prompt système</p>
+        <dl class="fiche compact">
+          <div><dt>Problème</dt><dd>Permettre à un recruteur de poser des questions sur mon parcours depuis un site statique, qui est entièrement public, sans jamais exposer de clé API.</dd></div>
+          <div><dt>Solution</dt><dd>Une page HTML, CSS et JavaScript sans framework, et une fonction côté serveur qui valide la conversation puis appelle l'API Claude (Haiku 5.5).</dd></div>
+          <div><dt>Administration &amp; sécurité</dt><dd>La clé reste dans une variable d'environnement du serveur. Format, taille des messages et quota (10 questions par jour) sont revérifiés côté serveur, et un plafond de dépenses sert de dernier rempart.</dd></div>
+          <div><dt>Apport de l'IA</dt><dd>Un prompt système qui cadre le modèle : il répond à partir de mes vraies informations, n'invente rien et refuse les détournements.</dd></div>
+        </dl>
+        <p class="links"><a class="more" href="https://chatbot-ia-omega-two.vercel.app" target="_blank" rel="noopener">Essayer le chatbot</a> <a class="more" href="https://github.com/valentin-vp-tech/chatbot-ia" target="_blank" rel="noopener">Code sur GitHub</a></p>
+        <div class="accordion">
+          <details>
+            <summary>Prochaines étapes</summary>
+            <p class="inline-list">Limite par adresse IP (Redis) · Réponses en streaming · Statistiques des questions</p>
+          </details>
+        </div>
+      </div>
+      <div class="proj-visual">
+        <div class="glass tilt" data-tilt>
+          <ul class="bignums small">
+            <li><b>7</b><span>fichiers</span></li>
+            <li><b>1</b><span>dépendance</span></li>
+            <li><b class="red">0</b><span>clé exposée</span></li>
+            <li><b>10</b><span>questions par jour</span></li>
+          </ul>
+        </div>
+<!-- ===== CLÉ 04 : modifier ici le titre (usb-title + h4), le nom de volume, le texte et les preuves ===== -->
+<div class="env-slot">
+          <button class="usb" type="button" aria-haspopup="dialog" style="--c: #111214">
+            <span class="usb-scene" aria-hidden="true"><span class="usb-stick"><span class="usb-plug"></span><span class="usb-body"><span class="usb-tag">04</span></span></span><span class="usb-port"><span class="usb-led"></span></span></span>
+            <span class="usb-vol mono">/media/valentin/IA<span class="usb-status">non montée</span></span>
+            <span class="usb-title">L'IA, proprement</span>
+          </button>
+<p class="env-hint mono" aria-hidden="true">Cliquer pour brancher la clé</p>
+          <div class="letter-src">
+            <p class="mono eyebrow">/media/valentin/IA</p>
+            <h4>L'IA, proprement</h4>
+            <p class="part-h mono">lisez-moi.txt</p>
+            <p>J'utilise l'IA comme un outil, pas comme une baguette magique : je l'intègre, je l'encadre, et je garde la main sur ce qu'elle fait.</p>
+            <p class="part-h mono">preuves/</p>
+            <ul><li>Un chatbot en ligne branché sur l'API Claude, avec zéro clé exposée</li><li>Des modèles en local avec Ollama quand les données doivent rester chez moi</li><li>Un agent IA qui propose les commandes sur mon serveur, que je valide une par une</li></ul>
+            <p><a class="more" href="#projet-chatbot">Voir le chatbot</a></p>
+            <p class="part-end mono">$ sync &amp;&amp; umount /media/valentin/IA</p>
+          </div>
+</div>
+<!-- ===== fin clé 04 ===== -->
+
+      </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="pcard" id="projet-games">
+    <summary>
+      <span class="pcard-num mono">04</span>
+      <span class="pcard-meta mono">SRV-03 · ESGI · équipe de 4</span>
+      <h3>Mini Party Games</h3>
+      <span class="pcard-sum">Jeu 3D multijoueur à l'ESGI : menus et serveur dédié sur mon homelab.</span>
+      <span class="badge">En cours</span>
+      <span class="pcard-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pcard-body">
+      <div class="wrap proj">
+      <div class="proj-text">
+        <p class="stack mono">Godot · GDScript · serveur dédié</p>
+        <dl class="fiche compact">
+          <div><dt>Problème</dt><dd>Notre projet de fin d'année à l'ESGI : un jeu 3D multijoueur de mini-jeux, simple à prendre en main, pour jouer entre amis en ligne ou en local.</dd></div>
+          <div><dt>Solution</dt><dd>Un jeu sous Godot. Mon rôle : les menus (accueil, options graphiques, son, touches) et le serveur réseau.</dd></div>
+          <div><dt>Administration &amp; réseau</dt><dd>Le serveur dédié (salons, synchronisation des joueurs) est hébergé sur mon homelab Proxmox. J'étudie aussi l'export Android : affichage, performances, tactile.</dd></div>
+        </dl>
+        <div class="accordion">
+          <details>
+            <summary>L'équipe</summary>
+            <ul class="plain">
+              <li><b>Julien</b> Moteur : personnage 3D, physique, caméras.</li>
+              <li><b>Valentin (moi)</b> Interface et serveur réseau.</li>
+              <li><b>Mathéo et Raphaël</b> Cartes, personnages et compétences.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="proj-visual">
+        <ol class="timeline glass tilt" data-tilt aria-label="Planning du projet">
+          <li><b>Fin décembre · Bases du jeu</b> Physique, style graphique, maquette du menu.</li>
+          <li><b>Fin février · Prototype réseau</b> Serveur, salons, premier mini-jeu.</li>
+          <li><b>Fin avril · Contenu</b> Cartes, compétences, nouveaux mini-jeux.</li>
+          <li><b>Fin mai · Version finale</b> Équilibrage, corrections, démo.</li>
+        </ol>
+      </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="pcard" id="projet-lyncee">
+    <summary>
+      <span class="pcard-num mono">05</span>
+      <span class="pcard-meta mono">SaaS · Perso · depuis 2026</span>
+      <h3>Lyncée</h3>
+      <span class="pcard-sum">Un outil qui audite un site web : cookies, RGPD, sécurité, accessibilité.</span>
+      <span class="badge">En développement</span>
+      <span class="pcard-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="pcard-body">
+      <div class="wrap proj">
+      <div class="proj-text">
+        <p class="stack mono">Node.js · SQLite · Playwright · axe-core · Stripe</p>
+        <dl class="fiche compact">
+          <div><dt>Problème</dt><dd>Savoir si un site respecte le RGPD demande de vérifier à la main les cookies, les pages légales, la sécurité et l'accessibilité. C'est long, et la plupart des petites structures ne le font pas.</dd></div>
+          <div><dt>Solution</dt><dd>On saisit l'adresse d'un site, un navigateur automatisé le visite trois fois (sans rien toucher, après « Tout refuser », après « Tout accepter ») et compare les cookies et requêtes. Un score gratuit s'affiche, le rapport détaillé est payant.</dd></div>
+          <div><dt>Administration &amp; sécurité</dt><dd>Protection anti-SSRF en deux couches (contrôle de l'adresse, puis proxy qui vérifie l'IP à chaque connexion), contenu payant jamais envoyé sans droit, paiement validé par un webhook Stripe signé, panneau admin protégé par double authentification (TOTP) et session limitée à 2 h.</dd></div>
+          <div><dt>Apport de l'IA</dt><dd>Un module AI Act repère les outils d'IA présents sur le site (chatbots, appels d'API) et classe le niveau de risque à partir des usages déclarés, jamais d'après le seul nom d'un outil.</dd></div>
+        </dl>
+        <div class="accordion">
+          <details>
+            <summary>Ce que l'outil contrôle</summary>
+            <p class="inline-list">Cookies et traceurs · RGPD · Pages légales · Data Act · AI Act · Sécurité · Accessibilité</p>
+          </details>
+          <details>
+            <summary>Prochaines étapes</summary>
+            <p class="inline-list">Paiement Stripe en mode test · Envoi réel des e-mails · Isoler le scanner dans un conteneur · Validation des textes juridiques</p>
+          </details>
+        </div>
+      </div>
+      <div class="proj-visual">
+        <ol class="timeline glass tilt" data-tilt aria-label="Déroulement d'un audit">
+          <li><b>1 · L'adresse</b> Le client saisit l'URL du site à auditer.</li>
+          <li><b>2 · Trois visites</b> Sans action, après refus, après acceptation des cookies.</li>
+          <li><b>3 · Le score</b> 7 familles de contrôles, chacune pondérée.</li>
+          <li><b>4 · Le rapport</b> Preuves, articles de loi et corrections à faire.</li>
+        </ol>
+      </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section id="parcours" class="section" aria-labelledby="parcours-title">
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-row"><ul class="mq-track"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul><ul class="mq-track" aria-hidden="true"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul></div>
+    <div class="mq-row mq-reverse" aria-hidden="true"><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul></div>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="red">02</span> Parcours</p>
+    <h2 id="parcours-title">Du bac au Mastère,<br>en passant par le terrain.</h2>
+    <p class="lead">Un parcours qui n'est pas linéaire, et c'est une force : le contact client et le travail en équipe avant l'informatique, puis la pratique technique avant la spécialisation.</p>
+
+    <div class="split">
+      <div>
+        <h3>Formation</h3>
+        <ol class="timeline">
+          <li><b>2024 · Bac général, mention Bien</b> Lycée Jean-Baptiste Colbert, Reims.</li>
+          <li><b>2024 – 2026 · Un détour utile</b> Un semestre d'éco-gestion, puis une année de césure en restauration, commerce et intérim.</li>
+          <li><b>2026 – 2027 · Bachelor 1, ESGI Reims</b> Tronc commun : systèmes, réseaux, développement, données, IA.</li>
+          <li><b>2027 – 2028 · Bachelor 2, en alternance</b> À partir de septembre 2027.</li>
+          <li><b>2028 – 2029 · Bachelor 3</b> Spécialisation Systèmes, Réseaux et Cloud ou Cybersécurité.</li>
+          <li><b>2029 – 2031 · Mastère</b> Réseaux &amp; Cybersécurité, en alternance.</li>
+        </ol>
+        <h3>Expériences</h3>
+        <ul class="plain">
+          <li><b>Collectivité territoriale · depuis 2024</b> Vacataire, service cimetière : accueil de 200+ usagers, 100+ signalements traités.</li>
+          <li><b>Jobs étudiants · 2025 – 2026</b> 231 East (Reims), McDonald's, Gifi, vendanges · 250 couverts le midi.</li>
+        </ul>
+      </div>
+      <div class="school glass">
+        <h3>Mon école : l'ESGI Reims</h3>
+        <p>Une école d'informatique post-bac, avec des diplômes reconnus par l'État et toutes les formations ouvertes à l'alternance.</p>
+        <ul class="bignums small two">
+          <li><b>Bac +3</b><span>Bachelor, puis bac +5 en MSc</span></li>
+          <li><b>RNCP</b><span>titres de niveau 6 et 7</span></li>
+          <li><b>6</b><span>spécialisations à Reims</span></li>
+          <li><b>100 %</b><span>des formations en alternance</span></li>
+        </ul>
+        <div class="accordion">
+          <details>
+            <summary>Ce que j'apprends cette année</summary>
+            <ul class="plain">
+              <li><b>Systèmes et réseaux</b> Linux, Windows, Réseaux, Virtualisation, Cybersécurité</li>
+              <li><b>Développement</b> Algorithmique, C, HTML, CSS, PHP, JavaScript, VBA, Git</li>
+              <li><b>Données et IA</b> Bases de données, SQL, IA, Prompt engineering</li>
+              <li><b>Fondamentaux</b> Circuits logiques, Maths, Anglais, Projet en groupe</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Le campus en 4 points</summary>
+            <ul class="plain">
+              <li><b>HackLab</b> pare-feu WatchGuard, Flipper Zero, serveurs avec 3 To de RAM</li>
+              <li><b>Centre-ville</b> deux sites, à 45 minutes de Paris en TGV</li>
+              <li><b>Équipement</b> 3 salles informatiques, amphi de 140 places</li>
+              <li><b>Entreprises</b> speed meetings, coaching et aide à la recherche d'alternance</li>
+            </ul>
+          </details>
+        </div>
+        <p><a class="more" href="https://esgi.fr/campus/reims" target="_blank" rel="noopener">Découvrir le campus sur esgi.fr</a></p>
+      </div>
+    </div>
+
+    <div class="split certs-split">
+      <div class="split-aside">
+        <h3 id="certifications" class="h-lg">Certifications</h3>
+        <p>Ce que j'ai validé, et ce que je prépare pour la suite.</p>
+<!-- ===== CLÉ 05 : modifier ici le titre (usb-title + h4), le nom de volume, le texte et les preuves ===== -->
+<div class="env-slot">
+          <button class="usb" type="button" aria-haspopup="dialog" style="--c: #cc0000">
+            <span class="usb-scene" aria-hidden="true"><span class="usb-stick"><span class="usb-plug"></span><span class="usb-body"><span class="usb-tag">05</span></span></span><span class="usb-port"><span class="usb-led"></span></span></span>
+            <span class="usb-vol mono">/media/valentin/APPRENDRE<span class="usb-status">non montée</span></span>
+            <span class="usb-title">J'apprends vite</span>
+          </button>
+<p class="env-hint mono" aria-hidden="true">Cliquer pour brancher la clé</p>
+          <div class="letter-src">
+            <p class="mono eyebrow">/media/valentin/APPRENDRE</p>
+            <h4>J'apprends vite</h4>
+            <p class="part-h mono">lisez-moi.txt</p>
+            <p>Autodidacte par goût, j'avance en parallèle des cours : chaque notion vue en classe finit testée sur mon homelab.</p>
+            <p class="part-h mono">preuves/</p>
+            <ul><li>AI Fluency (Anthropic) et Gemini for Students obtenues</li><li>EBIOS Risk Manager (ANSSI) en cours</li><li>Prévues : SecNumacadémie, CCNA, Linux Essentials</li></ul>
+            <p class="part-end mono">$ sync &amp;&amp; umount /media/valentin/APPRENDRE</p>
+          </div>
+</div>
+<!-- ===== fin clé 05 ===== -->
+
+      </div>
+      <ul class="certs">
+        <li><div><b>AI Fluency</b><span>Anthropic · 2026 · Utiliser l'IA de façon efficace et responsable.</span></div><span class="badge badge-on">Obtenue</span><a class="more" href="https://academy.claude.com/verify/410cde7a0af70763f6719d1c5e9f17fc" target="_blank" rel="noopener">Vérifier<span class="sr"> la certification AI Fluency</span></a></li>
+        <li><div><b>Gemini Certification for Students (K12)</b><span>Gemini Academy · 2026 · Utiliser Gemini pour apprendre et travailler, de façon responsable. Score : 94.</span></div><span class="badge badge-on">Obtenue</span><a class="more" href="https://edu.exceedlms.com/student/award/z9Ut7R2A3h4r41ktFFM99pbF" target="_blank" rel="noopener">Vérifier<span class="sr"> la certification Gemini</span></a></li>
+        <li><div><b>PIX</b><span>Compétences numériques · 2022 · Numérique et bureautique.</span></div><span class="badge badge-on">Obtenue</span></li>
+        <li><div><b>PSC1</b><span>Secourisme · 2022 · Gestes de premiers secours.</span></div><span class="badge badge-on">Obtenue</span></li>
+        <li><div><b>EBIOS Risk Manager</b><span>ANSSI · Analyser et gérer les risques cyber (MOOC, 34 leçons).</span></div><span class="badge">En cours</span></li>
+        <li class="planned"><div><b>Prévues</b><span>SecNumacadémie (ANSSI) · CCNA : Introduction aux réseaux · Linux Essentials (LPI)</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences" class="section" aria-labelledby="comp-title">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="red">03</span> Compétences</p>
+    <h2 id="comp-title">Ma stack, par domaine.</h2>
+    <p class="lead">Appris en cours et surtout en pratiquant sur mon homelab. Chaque outil cité a servi dans un projet de cette page.</p>
+
+    <dl class="skills">
+      <div><dt class="mono">Systèmes &amp; virtualisation</dt><dd>Linux (Debian, Fedora) <i>·</i> Windows <i>·</i> Proxmox VE <i>·</i> KVM / libvirt <i>·</i> Conteneurs LXC (modèles, clonage) <i>·</i> <span class="learning">Nginx</span> <i>·</i> <span class="learning">Docker</span></dd></div>
+      <div><dt class="mono">Support &amp; outils</dt><dd>Dépannage PC <i>·</i> SSH par clé <i>·</i> Supervision (Uptime Kuma) <i>·</i> Git <i>·</i> GitHub (CLI <span class="mono">gh</span>) <i>·</i> Documentation technique <i>·</i> Accueil et suivi des demandes</dd></div>
+      <div><dt class="mono">Réseau &amp; sécurité</dt><dd>VLAN <i>·</i> Routage inter-VLAN <i>·</i> ip route <i>·</i> <span class="learning">pfSense</span> <i>·</i> <span class="learning">DMZ</span> <i>·</i> Tailscale <i>·</i> AdGuard Home <i>·</i> Cisco PT <i>·</i> IPv4, masques, CIDR</dd></div>
+      <div><dt class="mono">IA &amp; automatisation</dt><dd>API Claude <i>·</i> Prompt engineering <i>·</i> Agent IA en ligne de commande (Claude Code) <i>·</i> Ollama (modèles en local) <i>·</i> Gemini <i>·</i> Usage responsable (AI Fluency)</dd></div>
+      <div><dt class="mono">Scripting &amp; développement</dt><dd>Bash <i>·</i> HTML <i>·</i> CSS <i>·</i> <span class="learning">JavaScript</span> <i>·</i> <span class="learning">PHP</span> <i>·</i> <span class="learning">C</span> <i>·</i> <span class="learning">VBA</span> <i>·</i> <span class="learning">SQL</span></dd></div>
+    </dl>
+    <p class="legend"><span class="learning">souligné en pointillés</span> = en cours d'apprentissage</p>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section id="a-propos" class="section" aria-labelledby="about-title">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="red">04</span> À propos de moi</p>
+    <h2 id="about-title">Administrer, dépanner,<br>accompagner.<br>Avec l'IA comme outil.</h2>
+
+    <div class="about">
+      <div class="about-text">
+        <p>J'ai 20 ans et je suis en première année de Bachelor Informatique à l'ESGI Reims. Les PC me passionnent depuis toujours : j'en ai fait mon métier après un détour par l'éco-gestion et une année de travail en restauration, commerce et intérim, où j'ai appris à écouter une demande et à la suivre jusqu'à sa résolution.</p>
+        <p>Ce qui m'attire dans l'administration systèmes et réseaux, c'est de faire tourner une infrastructure qui tient : la construire, la sécuriser, la superviser et savoir la dépanner quand un utilisateur est bloqué. Je l'apprends en pratiquant : un homelab chez moi, des scripts pour mon poste, et une documentation tenue à jour pour chaque projet.</p>
+        <p>L'IA fait partie de mes outils de travail, avec du recul. Certifié AI Fluency (Anthropic) et Gemini for Students, je l'intègre dans des projets (API, prompt système, garde-fous côté serveur), je fais tourner des modèles en local quand les données doivent rester chez moi, et je valide chaque action qu'un agent IA propose sur mon serveur.</p>
+      </div>
+      <ul class="motives">
+        <li><b>Infrastructure</b> Faire tourner des systèmes et des réseaux qui tiennent.</li>
+        <li><b>Support</b> Débloquer un utilisateur, expliquer simplement, suivre jusqu'à la résolution.</li>
+        <li><b>IA</b> Comprendre les modèles, les intégrer, garder le contrôle.</li>
+      </ul>
+    </div>
+
+    <h3 class="h-lg principles-title">Ma façon de travailler</h3>
+    <ol class="why">
+      <li><h4>Automatiser ce qui se répète</h4><p>Une tâche faite trois fois mérite un script. Ma toolbox Bash est née comme ça.</p></li>
+      <li><h4>Sécuriser par défaut</h4><p>Tout bloquer, puis ouvrir le nécessaire : DMZ isolée, aucun port d'administration exposé, secrets hors du code.</p></li>
+      <li><h4>Documenter pour transmettre</h4><p>Journal de bord, schémas, procédures : tout peut être refait, par moi ou par un collègue.</p></li>
+      <li><h4>Vérifier avant d'agir</h4><p>Mode <span class="mono">--dry-run</span>, validation côté serveur, contrôle humain des commandes proposées par l'IA.</p></li>
+      <li><h4>Superviser et dépanner avec méthode</h4><p>Uptime Kuma pour voir, et une démarche pas à pas face aux pannes : boucle de démarrage, conflit de routes Tailscale, surchauffe.</p></li>
+      <li><h4>L'IA comme outil, pas comme oracle</h4><p>Elle fait gagner du temps, à condition de comprendre et de vérifier ce qu'elle produit.</p></li>
+    </ol>
+
+    <p class="aside-line"><span class="mono">À côté</span> Anglais B2 · Permis B · Randonnée · Badminton</p>
+  </div>
+  <div class="marquee marquee-end" aria-hidden="true">
+    <div class="mq-row"><ul class="mq-track"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul><ul class="mq-track" aria-hidden="true"><li class="mq-solid">Git</li><li class="mq-outline">Réseaux</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Dev</li><li class="mq-solid">ESGI</li></ul></div>
+    <div class="mq-row mq-reverse" aria-hidden="true"><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul><ul class="mq-track"><li class="mq-solid">ESGI</li><li class="mq-outline">Dev</li><li class="mq-red">Cybersécurité</li><li class="mq-outline">Réseaux</li><li class="mq-solid">Git</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ RECHERCHE ============ -->
+<section id="recherche" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="red">05</span> Recherche d'alternance et de stage</p>
+    <h2 id="contact-title">Stage dès juin 2027,<br>alternance dès septembre.</h2>
+    <p class="lead">Je cherche une équipe IT où apprendre le métier sur de vrais systèmes : administration systèmes et réseaux, support Help Desk, ou projets autour de l'IA.</p>
+
+    <div class="split">
+      <div>
+        <dl class="facts">
+          <div><dt class="mono">Stage</dt><dd><b>Juin à août 2027</b> 3 mois, au sein d'une équipe IT.</dd></div>
+          <div><dt class="mono">Alternance</dt><dd><b>Dès septembre 2027</b> Du Bachelor 2 jusqu'au Mastère Réseaux &amp; Cybersécurité (2027 – 2031).</dd></div>
+          <div><dt class="mono">Postes visés</dt><dd><b>Systèmes &amp; réseaux · Help Desk · IA appliquée</b></dd></div>
+          <div><dt class="mono">Localisation</dt><dd><b>Reims et alentours</b> Permis B.</dd></div>
+        </dl>
+<!-- ===== CLÉ 02 : modifier ici le titre (usb-title + h4), le nom de volume, le texte et les preuves ===== -->
+<div class="env-slot">
+          <button class="usb" type="button" aria-haspopup="dialog" style="--c: #111214">
+            <span class="usb-scene" aria-hidden="true"><span class="usb-stick"><span class="usb-plug"></span><span class="usb-body"><span class="usb-tag">02</span></span></span><span class="usb-port"><span class="usb-led"></span></span></span>
+            <span class="usb-vol mono">/media/valentin/SERVICE<span class="usb-status">non montée</span></span>
+            <span class="usb-title">Le sens du service</span>
+          </button>
+<p class="env-hint mono" aria-hidden="true">Cliquer pour brancher la clé</p>
+          <div class="letter-src">
+            <p class="mono eyebrow">/media/valentin/SERVICE</p>
+            <h4>Le sens du service</h4>
+            <p class="part-h mono">lisez-moi.txt</p>
+            <p>Avant l'informatique, il y a eu le public. Accueillir, écouter, reformuler un problème et le suivre jusqu'au bout : c'est le cœur du support, et je le pratique depuis plus de deux ans.</p>
+            <p class="part-h mono">preuves/</p>
+            <ul><li>200+ usagers accueillis en collectivité territoriale</li><li>100+ signalements traités</li><li>250 couverts le midi en restauration : rester calme quand ça déborde</li></ul>
+            <p class="part-end mono">$ sync &amp;&amp; umount /media/valentin/SERVICE</p>
+          </div>
+</div>
+<!-- ===== fin clé 02 ===== -->
+
+      </div>
+      <div class="contact-box glass tilt" data-tilt>
+        <h3>Me contacter</h3>
+        <p>Une offre de stage ou d'alternance ? Écrivez-moi, je réponds rapidement par e-mail ou téléphone.</p>
+        <ul class="contact-list">
+          <li><span class="mono">E-mail</span> <a href="mailto:valentinvendevillepro51@gmail.com?subject=Stage%20%2F%20alternance">valentinvendevillepro51@gmail.com</a> <button class="copy" data-copy="valentinvendevillepro51@gmail.com">Copier</button></li>
+          <li><span class="mono">Tél.</span> <a href="tel:+33623788210">06 23 78 82 10</a></li>
+          <li><span class="mono">LinkedIn</span> <a href="https://www.linkedin.com/in/valentin-vendeville-590802442" target="_blank" rel="noopener">valentin-vendeville</a></li>
+          <li><span class="mono">GitHub</span> <a href="https://github.com/valentin-vp-tech" target="_blank" rel="noopener">valentin-vp-tech</a></li>
+        </ul>
+        <a class="btn btn-red" href="CV_Valentin_Vendeville.pdf" download>Télécharger le CV (PDF)</a>
+        <p class="copied" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Valentin Vendeville-Perlot · Reims</p>
+  <p><a href="https://github.com/valentin-vp-tech" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/valentin-vendeville-590802442" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+
+<!-- Clé montée (remplie par main.js à partir de .letter-src) -->
+<dialog class="letter" id="letter" aria-label="Contenu de la clé USB">
+  <article class="paper" tabindex="-1">
+    <div class="paper-body"></div><p class="mail-count mono" aria-live="polite"><span id="mail-read">0</span> / 5 clés lues</p>
+    <button class="btn btn-dark paper-close" type="button">Éjecter la clé</button>
+  </article>
+</dialog>
+
+<!-- Chatbot (https://github.com/valentin-vp-tech/chatbot-ia) : page chargée au premier clic -->
+<button id="chat-toggle" class="btn btn-dark" aria-expanded="false" aria-controls="chat-frame">Poser une question</button>
+<iframe id="chat-frame" title="Assistant de Valentin" hidden></iframe>
+</body>
+</html>
