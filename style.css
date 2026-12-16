@@ -350,12 +350,28 @@ details > :not(summary) { animation: reveal .4s var(--ease); }
 .stack { font-size: .85rem; color: var(--ink); }
 .proj .accordion { margin-top: 1.6em; }
 .proj-visual > .glass { padding: clamp(24px, 3vw, 40px); }
+/* fenêtre de terminal claire, aux couleurs du site */
 .term {
-  background: linear-gradient(160deg, #1b1c20, #101113); color: #e7e7e9; border-radius: 22px; padding: 24px 26px;
-  font: .82rem/1.6 var(--f-mono); overflow-x: auto; margin: 0;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 50px 90px -30px rgb(17 18 20 / .55);
+  margin: 0; overflow: hidden; border-radius: 22px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 50px 90px -40px rgb(17 18 20 / .35), 0 2px 6px rgb(17 18 20 / .05);
 }
-.term .prompt { color: #ff8080; }
+.term-bar {
+  display: flex; align-items: center; gap: 14px; padding: 13px 20px; border-bottom: 1px solid var(--line);
+  background: var(--bg); font: .75rem var(--f-mono); color: var(--muted);
+}
+.term-dots { display: flex; gap: 6px; }
+.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.term-dots i:first-child { background: var(--red); }
+.term-tag { margin-left: auto; padding: .15em .6em; border-radius: 99px; background: rgb(204 0 0 / .08); color: var(--red); }
+.term pre { margin: 0; padding: 22px 24px 24px; font: .84rem/1.75 var(--f-mono); overflow-x: auto; }
+.term .prompt { color: var(--red); font-weight: 500; }
+.term .t-h { display: inline-block; margin: 6px 0 4px; font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
+.term .k {
+  display: inline-block; min-width: 1.7em; margin-right: .5em; border-radius: 6px; text-align: center;
+  background: rgb(204 0 0 / .08); color: var(--red); font-weight: 500;
+}
+.term .t-q { color: var(--muted); }
+.term .cursor { color: var(--red); }
 .cursor { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
